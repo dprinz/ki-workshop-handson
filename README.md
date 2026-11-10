@@ -6,10 +6,10 @@ Leer sind die Zellen, zu denen ihr vorher vermuten sollt. Nach *Alle ausführen*
 
 Testversion: Inhalt und Aufbau ändern sich noch.
 
-## In Colab öffnen
+## Die Übungen
 
 Die Übungen in der Reihenfolge des Workshops. Die Nummer steht auf der Folie und vor dem Ordner.
-Jede ist für 10 bis 15 Minuten zu zweit gedacht. Die Aufgaben werden nach und nach etwas
+Jede ist für 10 bis 15 Minuten zu zweit gedacht, „Würfeln über MCP“ für 35. Die Aufgaben werden nach und nach etwas
 schwieriger: Aufgabe 1 ist der Einstieg, dann folgen die Aufgaben für alle und danach Bonus, meist
 mit einer Knobelaufgabe am Schluss. Im Notebook ist jede Aufgabe ein eigener Abschnitt mit ✏️, in Colab
 auch im Inhaltsverzeichnis links. Viele Aufgaben prüfen sich selbst und zeigen ✓, wenn sie
@@ -22,12 +22,11 @@ stimmen. Tipps und Lösungen liegen zugeklappt direkt nach der Aufgabe.
 | 03 | 1 | Auswendig gelernt | Ein Netz lernt 1'000 MNIST-Ziffern auswendig, und was dagegen hilft | [öffnen](https://colab.research.google.com/github/dprinz/ki-workshop-handson/blob/main/03-auswendig-gelernt/overfitting.ipynb) |
 | 04 | 1 | Tokenizer | Wie Qwen2.5 und GPT-2 Text in Token zerlegen | [öffnen](https://colab.research.google.com/github/dprinz/ki-workshop-handson/blob/main/04-tokenizer/tokenizer.ipynb) |
 | 05 | 1 | Base gegen Instruct | Dasselbe Sprachmodell vor und nach dem Post-Training | [öffnen](https://colab.research.google.com/github/dprinz/ki-workshop-handson/blob/main/05-base-gegen-instruct/base_und_instruct.ipynb) |
-| 06 | 1 | Template und Temperatur | Was das Modell wirklich bekommt, und die Verteilung für das nächste Token | [öffnen](https://colab.research.google.com/github/dprinz/ki-workshop-handson/blob/main/06-template-und-temperatur/template_und_temperatur.ipynb) |
-| 07 | 1 | Ähnlichkeitssuche | Eine Vektorsuche als Schleife über 643 Textstücke | [öffnen](https://colab.research.google.com/github/dprinz/ki-workshop-handson/blob/main/07-aehnlichkeitssuche/aehnlichkeitssuche.ipynb) |
-| 08 | 2 | Suche messen | Hit Rate und MRR über 20 Testfragen | [öffnen](https://colab.research.google.com/github/dprinz/ki-workshop-handson/blob/main/08-suche-messen/suche_messen.ipynb) |
-| 09 | 2 | Einen Hook schreiben | Ein Hook für Claude Code, der die `.env` schützt | [öffnen](https://colab.research.google.com/github/dprinz/ki-workshop-handson/blob/main/09-hook-schreiben/hook_schreiben.ipynb) |
-| 10 | 2 | Mutation von Hand | Würde ein Test rot, wenn die Logik fehlt? | [öffnen](https://colab.research.google.com/github/dprinz/ki-workshop-handson/blob/main/10-mutation-von-hand/mutation_von_hand.ipynb) |
-| 11 | 2 | Hook gegen Exfiltration | Den Hook gegen Abfluss nach aussen erweitern, und wo er an Grenzen stösst | [öffnen](https://colab.research.google.com/github/dprinz/ki-workshop-handson/blob/main/11-hook-gegen-exfiltration/hook_exfiltration.ipynb) |
+| 06 | 1 | Prompts verbessern | Den Prompt ändern, bis die Prüfung ✓ zeigt: nur Emojis, ein Wort, Daten trennen | lokal mit Ollama |
+| 07 | 1 | Fragen an eigene Texte | Ein kleiner Chatbot: Eine Suche findet Texte zum Workshop, ein Sprachmodell antwortet damit | lokal mit Ollama |
+| 08 | 2 | Würfeln über MCP | Ein MCP-Tool in Java schreiben, im MCP Inspector ausführen, ein Spielleiter würfelt damit | lokal mit Ollama und Java, [Anleitung](08-wuerfeln-ueber-mcp/README.md) |
+| 09 | 2 | Mutanten fangen | Fangen die Tests einer Schaltjahr-Funktion jeden eingebauten Fehler? | [öffnen](https://colab.research.google.com/github/dprinz/ki-workshop-handson/blob/main/09-mutanten-fangen/mutanten_fangen.ipynb) |
+| 10 | 2 | Passwort herauslocken | Einem Assistenten ein Passwort entlocken, in fünf Stufen mit immer mehr Schutz | lokal mit Ollama |
 
 Zum Nachlesen, im Workshop nicht als Übung:
 
@@ -56,10 +55,7 @@ als ein aktueller Laptop. Gemessen in Colab am 4. November 2026:
 | Auswendig gelernt | 46 bis 62 s pro Lauf, fünf Läufe, drei davon in Aufgabe 3 | 7 s pro Lauf |
 | Tokenizer | Tokenizer laden 22 s | 9 bis 19 s |
 | Base gegen Instruct | Modelle laden 48 s, jede Antwort 12 bis 13,5 s; mit T4 83 s und 2 bis 3,5 s | 12 bis 16 s, jede Antwort 1,5 bis 3 s |
-| Template und Temperatur | Modell laden 35 s | 6 s |
-| Ähnlichkeitssuche | ganzes Notebook rund eine Minute | erste Zelle 7 bis 11 s |
-| Suche messen | ganzes Notebook 49 s, samt Download | erste Zelle 7 bis 11 s |
-| Python am Neuron, Hooks, Mutation, Worktrees | wenige Sekunden | unter einer Sekunde, Worktrees ohne den Klon |
+| Python am Neuron, Mutanten fangen, Worktrees | wenige Sekunden | unter einer Sekunde, Worktrees ohne den Klon |
 
 Mit *Laufzeit → Laufzeittyp ändern → T4-GPU* nutzen die Vogel-Notebooks die GPU automatisch. Das
 Overfitting-Notebook rechnet absichtlich auf der CPU. „Base gegen Instruct“ nimmt mit GPU das
@@ -84,6 +80,30 @@ cd 03-auswendig-gelernt && uv sync && uv run jupyter lab overfitting.ipynb
 
 Die übrigen Ordner genauso: `cd <ordner> && uv sync && uv run jupyter lab`.
 
+## Lokal mit Ollama
+
+Die Übungen 06, 07, 08 und 10 brauchen ein Sprachmodell auf dem eigenen Laptop und laufen nicht in
+Colab. Vorher installieren:
+
+- [Ollama](https://ollama.com/download) und die beiden Modelle (zusammen rund 6 GB):
+
+  ```bash
+  ollama pull qwen3:8b && ollama pull qwen3-embedding:0.6b
+  ```
+
+- [uv](https://docs.astral.sh/uv/) mit Python 3.12, wie oben
+- nur für 08: JDK 21 oder neuer und Node.js 22 oder neuer; die Schritte stehen in
+  [08-wuerfeln-ueber-mcp/README.md](08-wuerfeln-ueber-mcp/README.md)
+
+Dann zum Beispiel:
+
+```bash
+cd 06-prompts-verbessern && uv run jupyter lab prompts_verbessern.ipynb
+```
+
+In JupyterLab zuerst *Run → Run All Cells*. Die erste Zelle prüft, ob Ollama läuft und die Modelle
+da sind, und sagt sonst, was fehlt.
+
 Mehr zu Daten, Modell und bekannten Grenzen steht im README des jeweiligen Ordners.
 
 ## Daten und Lizenzen
@@ -91,10 +111,18 @@ Mehr zu Daten, Modell und bekannten Grenzen steht im README des jeweiligen Ordne
 - Vögel von iNaturalist, Parks und Landschaften von Wikimedia Commons, jeweils gemeinfrei, CC0
   oder CC BY. Urheber, Lizenz und Quelle jedes Bildes stehen in `01-vogel-oder-park/daten/quellen.csv`.
 - MNIST: Yann LeCun, Corinna Cortes, Christopher J. C. Burges, CC BY-SA 3.0.
-- Texte der Ähnlichkeitssuche: englische Wikipedia und Kurzdokumente aus dem Projekt AstroPlanner,
-  CC BY-SA 4.0, Herkunft in `07-aehnlichkeitssuche/daten/`.
-- Modelle von Hugging Face, beim Ausführen geladen: Qwen2.5 (Apache 2.0), GPT-2 (MIT),
-  multilingual-e5-small (MIT).
+- Modelle von Hugging Face, beim Ausführen geladen: Qwen2.5 (Apache 2.0), GPT-2 (MIT).
+- Modelle über Ollama: Qwen3 8B und Qwen3-Embedding 0.6B (Apache 2.0).
+- „Prompts verbessern“ folgt dem Muster des
+  [Prompt Engineering Interactive Tutorial](https://github.com/anthropics/prompt-eng-interactive-tutorial)
+  von Anthropic in der [Fassung für Ollama](https://github.com/ivanfioravanti/prompt-eng-ollama-interactive-tutorial)
+  von Ivan Fioravanti (MIT); die Aufgaben sind neu.
+- „Fragen an eigene Texte“ folgt dem Ablauf aus dem Ollama-Blog
+  [„Embedding models“](https://ollama.com/blog/embedding-models).
+- Der Spielleiter in „Würfeln über MCP“ stammt aus dem Tutorial
+  [„Build Your Own Dungeon Master with Quarkus and LangChain4j“](https://dev.to/myfear/mastering-ai-tool-calling-with-java-build-your-own-dungeon-master-with-quarkus-and-langchain4j-2faf)
+  von Markus Eisele (Apache 2.0), eingedeutscht und mit dem Würfel als MCP-Tool.
+- Vorbild für „Passwort herauslocken“ ist das Online-Spiel Gandalf von Lakera.
 - Die Idee zu „Vogel oder Park“ stammt aus dem fast.ai-Tutorial
   [„Is it a bird?“](https://www.kaggle.com/code/jhoward/is-it-a-bird-creating-a-model-from-your-own-data)
   von Jeremy Howard.
