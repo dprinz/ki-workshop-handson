@@ -9,15 +9,21 @@ Fünf Aufgaben, jede als eigener Abschnitt an der Stelle im Notebook, an der man
 ersten zur letzten etwas schwieriger.
 
 - **Für alle, rund 7 Minuten:** (1) Tokenizer laden und die Beispiele der Folie wiedererkennen,
-  (2) eine eigene Java-Zeile, (3) derselbe Satz auf Deutsch und Englisch, mit Schätzung vorher
-  und dem Faktor als Ausgabe.
+  (2) eine eigene Java-Zeile, zwischen `r'''` und `'''`, damit Anführungszeichen aus Java den
+  Python-Text nicht beenden, (3) derselbe Satz auf Deutsch und Englisch: Faktor schätzen, bevor
+  man die Ausgabe ansieht, ablesen, dann mit einem eigenen Satz nochmals.
 - **Bonus:** (4) eine lange Zahl und „strawberry“: Was sieht das Modell, wenn es rechnen oder
   Buchstaben zählen soll? Vorgriff auf die Folie zu den Grenzen eines LLM im Block zur Nutzung,
   dort steht es in der Reserve: Das Modell sieht Token-IDs, Modelle mit Zwischenschritten
   schaffen es oft, ein Tool sicher. (5) Knobelaufgabe: einen Text ohne Ziffern finden, den GPT-2
   in weniger Token zerlegt als Qwen2.5, mit Selbstkontrolle, zwei Tipps und Lösung (siehe unten).
 
-Die Lösungen stehen zugeklappt direkt nach jeder Aufgabe.
+Gestartet wird mit *Laufzeit → Alle ausführen*; die Einleitung des Notebooks sagt das als ersten
+Schritt, Aufgaben zum Schätzen sagen „Bevor ihr die Ausgabe … anseht“. Die Zelle zum Schätzen in
+Aufgabe 3 hat keine gespeicherte Ausgabe. Die Lösungen stehen zugeklappt direkt nach jeder Aufgabe,
+als Markdown mit Code zum Kopieren und dem Ergebnis aus einem echten Lauf als Text (Lauf vom
+10. November 2026): Eine Lösung als Code-Zelle würde ihre Ausgabe auch zugeklappt zeigen, sobald
+jemand „Alle ausführen“ wählt.
 
 ## Starten
 
@@ -42,7 +48,7 @@ vorhanden. `torch` steht in `pyproject.toml` nur, damit `transformers` lokal nic
 | Datei | Inhalt |
 |---|---|
 | `tokenizer.ipynb` | das Notebook mit fünf Aufgaben, jede ein eigener Abschnitt, Ausgaben aus einem echten Lauf |
-| `helfer.py` | `zeige(text, *tokenizer)`: Token abwechselnd hinterlegt, Leerzeichen als ·, Anzahl und IDs, wie die Live-Komponente auf der Folie |
+| `helfer.py` | `zeige(text, *tokenizer)`: Token abwechselnd hinterlegt, Leerzeichen als ·, Anzahl und IDs, wie die Live-Komponente auf der Folie; eine Zahl ohne Anführungszeichen wird zu Text, statt mit einem Fehler aus `transformers` abzubrechen |
 
 ## Tokenizer
 
@@ -76,7 +82,7 @@ Die Erklärung in der Lösung: Ein grösseres Vokabular enthält nicht einfach d
 ist auf englischen Webseiten trainiert (Radford et al. 2019). Qwen2.5 verwendet den Tokenizer
 von Qwen (Qwen Team 2024, „Qwen2.5 Technical Report“), dessen Vokabular von `cl100k` ausgeht und
 für Chinesisch und andere Sprachen erweitert wurde (Bai et al. 2023, „Qwen Technical Report“).
-Die Lösung zählt das zur Laufzeit nach: Von den Token aus Buchstaben a bis z kennt nur GPT-2
+Der Code in der Lösung zählt das nach, wenn man ihn in eine Zelle kopiert: Von den Token aus Buchstaben a bis z kennt nur GPT-2
 6'140, meist englische Wörter (` linebackers`, ` resettlement`), nur Qwen2.5 28'170, viele davon
 Code-Bezeichner und Wörter anderer Sprachen (` serialVersionUID`, ` XmlDocument`, ` qualquer`,
 ` commentaire`). 30'701 der 151'665 Token von Qwen2.5 enthalten chinesische, japanische oder
@@ -85,13 +91,15 @@ koreanische Zeichen, bei GPT-2 183 von 50'257.
 ## Gemessen
 
 MacBook Pro mit M3 Pro, Heimnetz, 2026-11-04. Nur die erste Code-Zelle braucht Zeit, alle
-anderen laufen in unter 0,1 Sekunden, ausser der Lösung der Knobelaufgabe, die beide Vokabulare
-Token für Token dekodiert (gemessen am 6. November 2026, Colab geschätzt).
+anderen laufen in unter 0,1 Sekunden. Der Code zum Nachzählen in der Lösung der Knobelaufgabe
+dekodiert beide Vokabulare Token für Token; er läuft nur, wenn ihn jemand kopiert (gemessen am
+6. November 2026, Colab geschätzt). Am 10. November 2026 lief das ganze Notebook lokal mit
+`nbconvert --execute` in 16 s, samt Kernelstart, ohne Fehler.
 
 | Zelle | lokal, leerer Cache | lokal, Cache warm | Colab-CPU |
 |---|---|---|---|
 | 1 · Tokenizer laden (Import, Download 14 MB, Aufbau) | 19 s | 9 s | 22 s, gemessen |
-| Lösung der Knobelaufgabe | 0,5 s | 0,5 s | geschätzt 2 bis 5 s |
+| Code zum Nachzählen aus der Lösung der Knobelaufgabe | 0,5 s | 0,5 s | geschätzt 2 bis 5 s |
 | alle übrigen | unter 0,1 s | unter 0,1 s | unter 1 s, gemessen |
 
 Colab: frische Laufzeit, „Alle ausführen“, 2026-11-04. Ohne Netz, mit Cache, lädt die Zelle beide Tokenizer in 0,2 s

@@ -27,9 +27,12 @@ uv sync
 uv run jupyter lab hook_schreiben.ipynb --LabApp.user_settings_dir=../einstellungen-jupyterlab
 ```
 
-Danach im Menü *Kernel → Restart Kernel and Run All Cells*. Die Lösungszellen sind zugeklappt und
-laufen dabei mit; sie verwenden eigene Namen (`pruefe_loesung`, `pruefe_dicht_loesung`) und
-überschreiben `pruefe` der Teilnehmer nicht.
+Danach im Menü *Kernel → Restart Kernel and Run All Cells*, in Colab *Laufzeit → Alle ausführen*.
+Die Musterlösung von Aufgabe 3 ist eine zugeklappte Code-Zelle, die dabei mitläuft, nur definiert
+und nichts ausgibt; sie heisst `pruefe_loesung` und überschreibt `pruefe` der Teilnehmer nicht.
+Wer Aufgabe 3 nicht schafft, entfernt in Aufgabe 4 und 5 das `#` vor `pruefe = pruefe_loesung`.
+Die Lösungen der Aufgaben 4 und 5 sind zugeklappte Texte mit Code zum Kopieren und der Ausgabe
+aus einem echten Lauf, damit „Alle ausführen“ keine Antwort sichtbar macht.
 
 ## Was im Ordner liegt
 
@@ -73,4 +76,4 @@ Gebraucht wird nur die Standardbibliothek, kein `pip install`.
   `settings.json`-Eintrag folgt dem Aufbau von AstroPlanner und der Doku.
 - Die Lösung ist eine Sperrliste auf Text und als solche absichtlich lückenhaft; die Bonusaufgaben
   zeigen die Lücken. Auch die Lösung der Knobelaufgabe schliesst nur zwei davon; `cat .en?`, Base64
-  und Skripte bleiben offen, das steht im Notebook unter der Lösung.
+  und Skripte bleiben offen, das steht im Notebook bei der Lösung.

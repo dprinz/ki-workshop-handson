@@ -21,7 +21,10 @@ Vorwärtslauf brauchen keine GPU, und auf der CPU sind die Zahlen überall diese
 
 ## Starten
 
-In Colab: Notebook öffnen, dann Zelle für Zelle ausführen.
+In Colab: Notebook öffnen, dann *Laufzeit → Alle ausführen* und von oben lesen, während es rechnet.
+Die Aufgaben sagen, welche Zelle man danach ändert oder nochmals ausführt; vermutet wird, bevor man
+die Ausgabe der genannten Zelle ansieht. Lösungen sind zugeklappte Textzellen mit Code zum Kopieren
+und dem Ergebnis eines echten Laufs, damit „Alle ausführen“ sie nicht offenlegt.
 
 Lokal:
 
@@ -55,8 +58,8 @@ Ganzes Notebook lokal 16 s, in Colab ohne GPU rund 1,5 Minuten.
 | Tokenizer und Template (Aufgabe 1) | 4 s | einige Sekunden (nur Tokenizer-Dateien, rund 11 MB) |
 | Modell laden (Aufgabe 2) | 6 s | 35 s mit Download |
 | Vorwärtslauf und Balken (Aufgabe 2) | 2,4 s | rund 3 s, gemessen 1,9 s für den Vorwärtslauf |
-| Zehnmal ziehen, Lösung (Aufgabe 3) | unter 0,1 s | unter 1 s |
-| eigener Systemprompt, Lösung (Aufgabe 4, je ein Vorwärtslauf) | 0,1 bis 0,2 s | rund 1 s |
+| Zehnmal ziehen (Aufgabe 3) | unter 0,1 s | unter 1 s |
+| eigener Systemprompt (Aufgabe 4, ein Vorwärtslauf pro Versuch) | 0,1 bis 0,2 s | rund 1 s |
 | Knobelaufgabe (Aufgabe 5), pro Versuch bis zu fünf Vorwärtsläufe | 0,3 s, Lösung 0,8 s | 1 bis 3 s pro Versuch |
 
 Die Zeilen zu Aufgabe 4 und 5 sind lokal am 2026-11-06 gemessen, die Werte für Colab daraus geschätzt.
@@ -96,5 +99,5 @@ Qwen2.5-0.5B-Instruct von Alibaba Cloud (Qwen Team), Apache 2.0, geladen von Hug
 - `transformers` muss mindestens 4.56 sein (`dtype=` beim Laden). Der Machbarkeitstest lief in Colab
   mit `dtype=`, die Version dort ist also neu genug.
 - Bei T = 2 zieht das Notebook einzelne Token aus dem ganzen Vokabular, auch chinesische Zeichen
-  und Wortteile. Die Züge in den gespeicherten Ausgaben sind gelesen; was bei den Teilnehmern
-  kommt, ist Zufall.
+  und Wortteile. Unter der Zelle zum Ziehen steht keine gespeicherte Ausgabe; was bei den
+  Teilnehmern kommt, ist Zufall.

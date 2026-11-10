@@ -4,10 +4,13 @@ Kleines Jupyter-Notebook für den KI-Workshop: Ein vortrainiertes Bildmodell ler
 Vögeln von Fotos von Parks und Landschaften zu unterscheiden. Es läuft am ersten Workshop-Tag
 direkt nach dem xkcd-Comic „Tasks“, bevor die Grundlagen erklärt sind. Geplant als erste Übung:
 Die Teilnehmer führen es zu zweit in Colab aus, 15 min. Die fünf Aufgaben stehen oben im
-Notebook als Liste und jede als eigener Abschnitt an der Stelle, an der man sie macht. Für alle: alles ausführen und die
-Anzahl richtiger Bilder ablesen, die schwierigen Fälle ansehen, ein eigenes Foto testen (das Beispielfoto
-läuft ohne Änderung). Bonus: Parkfotos verwischen, bis das Modell sie für Vögel hält, und als
-Knobelaufgabe herausfinden, warum. Die Idee
+Notebook als Liste und jede als eigener Abschnitt an der Stelle, an der man sie macht. Gestartet
+wird mit *Laufzeit → Alle ausführen*, das sagt die erste Zelle; im gelieferten Zustand wirft keine
+Zelle einen Fehler. Für alle: Dauer und Anzahl richtiger Bilder ablesen, die schwierigen Fälle
+ansehen, ein eigenes Foto testen (die Zelle steht auf `FOTO = None` und sagt, was man eintragen
+soll). Bonus: Parkfotos verwischen, bis das Modell sie für Vögel hält, und als Knobelaufgabe
+herausfinden, warum. Die Lösung der Knobelaufgabe ist ein zugeklappter Text mit Code zum Kopieren
+und dem Ergebnis, keine Code-Zelle, damit „Alle ausführen“ sie nicht vorwegnimmt. Die Idee
 stammt aus dem fast.ai-Tutorial [„Is it a bird?“](https://www.kaggle.com/code/jhoward/is-it-a-bird-creating-a-model-from-your-own-data)
 von Jeremy Howard (Lektion 1 von [Practical Deep Learning](https://course.fast.ai/Lessons/lesson1.html)).
 
@@ -35,8 +38,9 @@ MacBook Pro mit M3 Pro in rund 10 Sekunden, Training samt Prüfen in unter zwei 
 In Colab auf der Gratis-CPU dauert das Training 42 bis 67 Sekunden (drei Läufe am 4. November
 2026). Das Beispielfoto liegt im Ordner; ein eigenes Foto per URL braucht lokal unter einer
 Sekunde. Die Bonusaufgaben rechnen ohne Training: Die Zelle zum Verwischen schickt 20 Bilder
-durchs Modell, die Lösung der Knobelaufgabe 140. Auf der CPU mit zwei Threads braucht das lokal
-0,3 s für 20 Bilder, in Colab geschätzt 2 bis 3 s für die Zelle und 10 bis 20 s für die Lösung.
+durchs Modell, der Code in der Lösung der Knobelaufgabe 200. Lokal auf der CPU mit zwei Threads
+braucht das 0,8 s für die Zelle und 5 s für den Code aus der Lösung; das Training dauert dort
+48 s, ähnlich wie in Colab (10. November 2026).
 Das Notebook rechnet auf der GPU, wenn eine da ist (CUDA, auf dem Mac MPS), sonst auf der CPU.
 
 ## Was im Ordner liegt
@@ -49,8 +53,8 @@ Das Notebook rechnet auf der GPU, wenn eine da ist (CUDA, auf dem Mac MPS), sons
 | `helfer.py` | Bilder laden und anzeigen, ein eigenes Foto holen, damit das Notebook den Ablauf zeigt und nicht HTTP-Aufrufe |
 | `daten/` | 100 Vögel, 100 Parks, verkleinert auf 400 Pixel |
 | `beispiel/kohlmeise.jpg` | Beispielfoto für die Zelle zu Aufgabe 3 (Kohlmeise, CC0) |
-| `probe/` | acht schwierige Fälle, die weder im Training noch in der Validierung vorkommen; lokal kann hier auch ein eigenes Foto liegen |
-| `eigene/` | Fotos aus der Zelle zu Aufgabe 3, per URL geladen oder in Colab hochgeladen; nicht im Repo |
+| `probe/` | acht schwierige Fälle, die weder im Training noch in der Validierung vorkommen |
+| `eigene/` | Fotos aus der Zelle zu Aufgabe 3, per URL geladen, in Colab hochgeladen oder lokal hineingelegt; nicht im Repo |
 | `daten/quellen.csv` | Urheber, Lizenz und Quelle jedes Bildes, auch der schwierigen Fälle |
 
 ## Modell
@@ -76,7 +80,7 @@ Acht wurden schwierige Fälle für den Schluss, die restlichen elf fielen beim K
 dem Netz gehören nicht ungesehen auf den Beamer. Das Laden dauert ausserdem rund drei Minuten,
 also nichts für den Live-Teil.
 
-Das Beispiel in der Zelle für ein eigenes Foto ist „Kohlmeise (April 2025)“ von Romzig auf
+Das Beispielfoto für Aufgabe 3 (`FOTO = "beispiel/kohlmeise.jpg"`) ist „Kohlmeise (April 2025)“ von Romzig auf
 Wikimedia Commons, gemeinfrei (CC0):
 <https://commons.wikimedia.org/wiki/File:Kohlmeise_(April_2025).jpg>. Die Vorschau mit 960 Pixeln
 Breite liegt als `beispiel/kohlmeise.jpg` im Ordner; das Modell sagt Vogel mit 99 %. Zuerst lud
@@ -102,8 +106,8 @@ ungeprüft. `git restore daten` holt den durchgesehenen Stand zurück.
   Widder, der mit 54 % bei Vogel landet, passt dazu. Mehr in `was_hat_es_gelernt.ipynb`, gemessen
   an je 20 Bildern. Die Knobelaufgabe im Notebook lässt die Teilnehmer das selbst finden. Dort
   gelten von den 20 Parks der Validierung bei Radius 0, 2, 4, 6 und 8 der Reihe nach 0, 0, 3,
-  10 und 18 als Vogel, die Vögel bleiben bei 19 von 20 (lokaler Lauf auf MPS, 6. November 2026;
-  `was_hat_es_gelernt.ipynb` misst 19 von 20 Parks bei Radius 8).
+  10 und 18 als Vogel, die Vögel bleiben bei 19 oder 20 von 20 (lokal auf MPS und auf der CPU
+  gleich, 10. November 2026; `was_hat_es_gelernt.ipynb` misst 19 von 20 Parks bei Radius 8).
 - Die Wahrscheinlichkeiten hängen leicht vom Rechner ab. Die Postkarte bei den schwierigen Fällen
   liegt nahe 50 %: auf MPS 51 % Vogel, auf der CPU 57 % Park; der Widder 54 % und 51 % Vogel.
   Die Auflösung im Notebook sagt das.

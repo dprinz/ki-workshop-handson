@@ -105,6 +105,8 @@ def zeige_abschnitte(chunks, dokument_id):
         if chunk["id"] == dokument_id and chunk["abschnitt"] not in gesehen:
             gesehen.add(chunk["abschnitt"])
             print(f"{chunk['abschnitt']}\n          {_anfang(chunk['text'])}")
+    if not gesehen:
+        print(f"✗ Kein Dokument mit der Id {dokument_id!r}. Die Id genau so schreiben wie in der Liste der Dokumente.")
 
 
 def _anfang(text):

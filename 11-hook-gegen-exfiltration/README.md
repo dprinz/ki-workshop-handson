@@ -28,9 +28,13 @@ uv sync
 uv run jupyter lab hook_exfiltration.ipynb --LabApp.user_settings_dir=../einstellungen-jupyterlab
 ```
 
-Danach im Menü *Kernel → Restart Kernel and Run All Cells*. Die Lösungszellen sind zugeklappt und
-laufen dabei mit; sie verwenden eigene Namen (`pruefe_abfluss_loesung`, `pruefe_github_loesung`)
-und überschreiben `pruefe` der Teilnehmer nicht.
+Danach im Menü *Kernel → Restart Kernel and Run All Cells*, in Colab *Laufzeit → Alle ausführen*.
+Die Musterlösung von Aufgabe 3 ist eine zugeklappte Code-Zelle, die dabei mitläuft, nur definiert
+und nichts ausgibt; sie heisst `pruefe_abfluss_loesung` und überschreibt `pruefe` der Teilnehmer
+nicht. Wer Aufgabe 3 nicht schafft, entfernt in Aufgabe 4 und 5 das `#` vor
+`pruefe = pruefe_abfluss_loesung`. Die Lösungen der Aufgaben 4 und 5 sind zugeklappte Texte mit
+Code zum Kopieren und der Ausgabe aus einem echten Lauf, damit „Alle ausführen“ keine Antwort
+sichtbar macht.
 
 ## Was im Ordner liegt
 
@@ -80,5 +84,5 @@ Standardbibliothek, kein `pip install`.
   scheitert, ist aus der Doku-Aussage zu Werkzeugen ohne Proxy abgeleitet, nicht gemessen.
 - Die Lösung ist eine Sperrliste auf Text und als solche absichtlich lückenhaft; die Bonusaufgaben
   zeigen die Lücken. Die Lösung der Knobelaufgabe sieht nur den einzelnen Aufruf: `git push` über ein
-  vorher angelegtes Remote oder an eine SSH-Adresse kommt durch, das steht im Notebook unter der
+  vorher angelegtes Remote oder an eine SSH-Adresse kommt durch, das steht im Notebook bei der
   Lösung. Die Organisation `kurs-org` ist erfunden.

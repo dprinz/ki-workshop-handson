@@ -47,6 +47,11 @@ class Zerlegung:
 
 
 def zeige(text, *tokenizer):
-    """Zerlegt text mit jedem der Tokenizer und zeigt Token, Anzahl und IDs."""
+    """Zerlegt text mit jedem der Tokenizer und zeigt Token, Anzahl und IDs.
+
+    Eine Zahl ohne Anführungszeichen wird zu Text, statt mit einem Fehler aus transformers abzubrechen.
+    """
+    if not isinstance(text, str):
+        text = str(text)
     for t in tokenizer:
         display(Zerlegung(text, t))

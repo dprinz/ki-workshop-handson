@@ -2,16 +2,16 @@
 
 Notebooks aus dem Workshop „KI vom Perzeptron zum LLM“, zum Ausführen in Google Colab oder lokal.
 Die gespeicherten Ausgaben stammen aus einem Lauf auf einem MacBook Pro mit M3 Pro.
-Leer sind die Zellen, zu denen ihr vorher vermuten sollt: Ihr Ergebnis seht ihr erst nach dem Ausführen.
+Leer sind die Zellen, zu denen ihr vorher vermuten sollt. Nach *Alle ausführen* steht ihr Ergebnis da: erst vermuten, dann hinschauen.
 
 Testversion: Inhalt und Aufbau ändern sich noch.
 
 ## In Colab öffnen
 
 Die Übungen in der Reihenfolge des Workshops. Die Nummer steht auf der Folie und vor dem Ordner.
-Jede ist für 10 bis 15 Minuten zu zweit gedacht und hat fünf Aufgaben, die nach und nach etwas
-schwieriger werden. Aufgabe 1 ist der Einstieg, 1 bis 3 sind für alle, 4 und 5 Bonus;
-die letzte ist eine Knobelaufgabe. Im Notebook ist jede Aufgabe ein eigener Abschnitt mit ✏️, in Colab
+Jede ist für 10 bis 15 Minuten zu zweit gedacht. Die Aufgaben werden nach und nach etwas
+schwieriger: Aufgabe 1 ist der Einstieg, dann folgen die Aufgaben für alle und danach Bonus, meist
+mit einer Knobelaufgabe am Schluss. Im Notebook ist jede Aufgabe ein eigener Abschnitt mit ✏️, in Colab
 auch im Inhaltsverzeichnis links. Viele Aufgaben prüfen sich selbst und zeigen ✓, wenn sie
 stimmen. Tipps und Lösungen liegen zugeklappt direkt nach der Aufgabe.
 
@@ -37,7 +37,8 @@ Zum Nachlesen, im Workshop nicht als Übung:
 | Cross-Validation | Wie viel eine Accuracy auf 40 Bildern wert ist | [öffnen](https://colab.research.google.com/github/dprinz/ki-workshop-handson/blob/main/01-vogel-oder-park/kreuzvalidierung.ipynb) |
 | Worktrees | Zwei Arbeitskopien eines Repos nebeneinander | [öffnen](https://colab.research.google.com/github/dprinz/ki-workshop-handson/blob/main/nachlesen-worktrees/worktrees.ipynb) |
 
-In Colab *Laufzeit → Alle ausführen*. Die erste Code-Zelle klont dieses Repo nach `/content`,
+In Colab zuerst *Laufzeit → Alle ausführen*, dann von oben lesen. Nur „Python am Neuron“ geht ihr
+Zelle für Zelle mit *Shift + Enter* durch, das sagt das Notebook. Die erste Code-Zelle klont dieses Repo nach `/content`,
 weil Colab nur das Notebook öffnet, nicht die Hilfsdateien und Bilder daneben. Lokal tut sie
 nichts. Ein Google-Konto braucht es für Colab, einen API-Key nicht.
 
@@ -52,7 +53,7 @@ als ein aktueller Laptop. Gemessen in Colab am 4. November 2026:
 | Vogel oder Park | Training 42 bis 67 s (drei Läufe) | unter 2 s |
 | Was hat es gelernt? | Test mit Zoom und Unschärfe 30 s | wenige Sekunden |
 | Cross-Validation | Features berechnen 21 s | wenige Sekunden |
-| Auswendig gelernt | 46 bis 62 s pro Lauf, drei Läufe | 7 s pro Lauf |
+| Auswendig gelernt | 46 bis 62 s pro Lauf, fünf Läufe, drei davon in Aufgabe 3 | 7 s pro Lauf |
 | Tokenizer | Tokenizer laden 22 s | 9 bis 19 s |
 | Base gegen Instruct | Modelle laden 48 s, jede Antwort 12 bis 13,5 s; mit T4 83 s und 2 bis 3,5 s | 12 bis 16 s, jede Antwort 1,5 bis 3 s |
 | Template und Temperatur | Modell laden 35 s | 6 s |

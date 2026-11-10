@@ -17,6 +17,11 @@ lesen, Neuron als Funktion, ein Gewicht ändern), rund 10 Minuten; Bonus sind 4 
 Zusätzlich geht das Notebook mit der Einladung als freiwillige Vorbereitung hinaus; es erklärt
 deshalb das Neuron und XOR selbst und setzt die Folien nicht voraus.
 
+Anders als die übrigen Übungen läuft dieses Notebook Zelle für Zelle mit *Shift + Enter*, nicht mit
+*Laufzeit → Alle ausführen*: Die Teilnehmer sollen jede Ausgabe erst sehen, wenn sie dort sind.
+Das sagen die erste Zelle und die Übungsfolie. Mit „Alle ausführen“ läuft es trotzdem ohne Fehler
+durch.
+
 ## Starten
 
 ```bash
@@ -38,14 +43,18 @@ In Colab braucht es nichts ausser dem Notebook: NumPy ist dort installiert, Date
 
 Die Aufgabenzellen enthalten ein lauffähiges Gerüst und prüfen sich selbst: `pruefe_neuron`
 rechnet die Funktion `neuron` mit vier Fällen durch (die zwei von der Folie, zwei mit zwei
-Eingaben), `pruefe_gewicht` meldet die Summe und ob genau ein Gewicht geändert wurde, die
+Eingaben) und meldet eine abstürzende Funktion als ✗-Zeile statt als Traceback, etwa den
+`IndexError` bei drei festen Indizes. `pruefe_gewicht` meldet die Summe, ob genau ein Gewicht
+geändert wurde und ob `w_neu` drei Zahlen hat (Komma statt Dezimalpunkt ergibt vier). Die
 XOR-Zellen setzen ✓ oder ✗ hinter jede Eingabe. Die gespeicherten Ausgaben der Aufgabenzellen
-zeigen deshalb das unfertige Gerüst (zum Beispiel „2 von 4 Fällen richtig“), die zugeklappten
-Lösungszellen darunter das richtige Ergebnis. Leer sind die zwei Zellen zum Vermuten in den Python-Grundlagen und die
-Zellen der Knobelaufgabe mit ReLU, damit keine Ausgabe die Vermutung vorwegnimmt. Vor jeder Lösung liegen ein oder zwei zugeklappte
-Tipps. Die Lösungen arbeiten mit eigenen Namen (`neuron_loesung`, `x_folie`, `y_loesung`,
-`varianten_loesung`), damit sie beim „Alle ausführen“ nichts überschreiben, was die Teilnehmer
-geschrieben haben.
+zeigen deshalb das unfertige Gerüst (zum Beispiel „2 von 4 Fällen richtig“). Leer sind die zwei
+Zellen zum Vermuten in den Python-Grundlagen und die Zelle der Knobelaufgabe mit ReLU, damit keine
+Ausgabe die Vermutung vorwegnimmt. Vor jeder Lösung liegen ein oder zwei zugeklappte Tipps.
+
+Die Lösungen sind zugeklappte Texte mit Code zum Kopieren und dem Ergebnis aus einem echten Lauf,
+keine Code-Zellen: Deren Ausgabe stünde trotz verstecktem Code sichtbar da. Code-Zelle ist nur die
+versteckte Definition `neuron_loesung`; sie gibt nichts aus, und Aufgabe 4 nimmt sie über eine
+auskommentierte Zeile, falls die eigene Funktion noch nicht stimmt.
 
 ## Werte aus dem Deck
 

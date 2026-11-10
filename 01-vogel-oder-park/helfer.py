@@ -226,18 +226,25 @@ EIGENE = "eigene"  # heruntergeladene und hochgeladene Fotos, nicht im Repo
 def hole_foto(quelle, ordner=EIGENE):
     """Liefert den Pfad zu einem eigenen Foto: per URL laden, in Colab hochladen oder lokal nehmen.
 
-    `quelle` ist eine URL, das Wort "hochladen" oder ein Dateipfad. Fehler meldet die Funktion
-    als Satz und gibt None zurück, damit im Notebook kein Traceback steht.
+    `quelle` ist None (noch nichts eingetragen), eine URL, das Wort "hochladen" oder ein Dateipfad.
+    Fehler meldet die Funktion als Satz und gibt None zurück, damit im Notebook kein Traceback steht
+    und „Alle ausführen“ nicht abbricht.
     """
     ziel = Path(ordner)
     ziel.mkdir(exist_ok=True)
+    if quelle is None:
+        print('Noch kein Foto eingetragen. In der Zeile FOTO = None das None ersetzen, etwa durch '
+              'FOTO = "hochladen", dann die Zelle nochmals ausführen (Shift+Enter).')
+        return None
+    quelle = str(quelle).strip()
     if quelle.startswith(("http://", "https://")):
         return _foto_von_url(quelle, ziel)
-    if quelle == "hochladen":
+    if quelle.lower() == "hochladen":
         return _foto_hochladen(ziel)
     pfad = Path(quelle)
     if not pfad.is_file():
-        print(f"Datei {pfad} nicht gefunden. Liegt sie im Ordner neben dem Notebook, etwa in probe/?")
+        print(f"Datei {pfad} nicht gefunden. In Colab geht es mit FOTO = \"hochladen\". Lokal das Foto "
+              f"in den Ordner {ordner}/ neben dem Notebook legen und den Pfad eintragen, etwa \"{ordner}/mein-foto.jpg\".")
         return None
     return _pruefe_bild(pfad)
 
@@ -284,7 +291,7 @@ def _foto_hochladen(ziel):
     try:
         from google.colab import files
     except ImportError:
-        print("Hochladen geht nur in Colab. Lokal das Foto in den Ordner probe/ legen und den Pfad eintragen, etwa \"probe/mein-foto.jpg\".")
+        print(f"Hochladen geht nur in Colab. Lokal das Foto in den Ordner {ziel}/ neben dem Notebook legen und den Pfad eintragen, etwa \"{ziel}/mein-foto.jpg\".")
         return None
     hochgeladen = files.upload()  # öffnet die Dateiauswahl unter der Zelle
     if not hochgeladen:

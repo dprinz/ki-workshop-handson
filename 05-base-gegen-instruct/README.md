@@ -34,8 +34,10 @@ Anhang am Ende zeigt den Probelauf der jeweils anderen Grösse aus `probelauf/`.
 
 ## Starten
 
-In Colab: Notebook öffnen, unter *Laufzeit → Laufzeittyp ändern* die T4-GPU wählen, dann Zelle
-für Zelle ausführen.
+In Colab: Notebook öffnen, unter *Laufzeit → Laufzeittyp ändern* die T4-GPU wählen, dann
+*Laufzeit → Alle ausführen* und von oben lesen, während es rechnet. Die Aufgaben sagen, welche Zelle
+man danach ändert oder nochmals ausführt; vermutet wird, bevor man die Ausgabe der genannten Zelle
+ansieht.
 
 Lokal:
 
@@ -70,7 +72,11 @@ Standardwerte von Ollama (top_k 40, top_p 0,9, repetition_penalty 1,1), höchste
 Ohne diese Angaben brächte das Instruct-Modell eigene Werte aus seiner `generation_config` mit
 (top_k 20, top_p 0,8, Temperatur 0,7). Der Machbarkeitstest lief noch mit diesen Werten des
 Modells und Temperatur 0,8, top_p 0,9. Die Ausgaben sind ohne stderr gespeichert
-(Fortschrittsbalken, Warnungen von macOS).
+(Fortschrittsbalken, Warnungen von macOS). Unter Zellen, zu denen vermutet wird (Anweisung,
+Geburtstag, FAQ-Anfang), steht keine gespeicherte Ausgabe. Lösungen sind zugeklappte Textzellen
+mit Code zum Kopieren und dem Ergebnis eines echten Laufs, damit „Alle ausführen“ sie nicht
+offenlegt. Die gespeicherte Ausgabe zur Nachfrage (Aufgabe 3) ist ein Lauf vom 2026-11-10 mit 1,5B,
+in dem die erste Antwort richtig Ja lautet; das ist etwa jeder zweite Lauf.
 
 ## Gemessen und geschätzt
 
@@ -84,7 +90,7 @@ Ganzes Notebook lokal: 42 s mit 1,5B auf MPS, 44 s mit 0,5B auf der CPU.
 | Modelle laden (Aufgabe 1) | 16 s (1,5B), 12 s (0,5B) | 83 s (44 s Download, 39 s Laden) | 48 s (22 s Download, 15 s Laden) |
 | Textanfang, Anweisung, Geburtstag (Aufgaben 1 und 2), je zwei Antworten mit 50 Token | 3 bis 6 s | 2 bis 3,5 s pro Antwort | 12 bis 13,5 s pro Antwort |
 | Nachhaken (Aufgabe 3), zwei Antworten | 3 s | rund 5 s | rund 25 s |
-| FAQ, Lösung mit bis zu 100 Token (Aufgabe 4) | 2 s | bis 7 s | bis 27 s |
+| FAQ mit bis zu 100 Token (Aufgabe 4) | 2 s | bis 7 s | bis 27 s |
 | Knobelaufgabe (Aufgabe 5), pro Versuch zwei Vorwärtsläufe | 0,3 bis 0,4 s | unter 1 s | 2 bis 4 s |
 | eigener Prompt am Ende | 3 s | rund 5 s | rund 25 s, mit `max_token=100` rund 50 s |
 

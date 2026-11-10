@@ -12,9 +12,11 @@ und liegen im Ordner. Im Notebook wird nur der Suchtext eingebettet.
 - **Bonus:** 4. ohne die Präfixe `query: ` und `passage: ` suchen, 5. Knobelaufgabe: die Suche um
   einen Schwellwert ergänzen; kein fester Wert ordnet vier Fragen richtig ein
 
-15 min, zu zweit. Wo Code zu ergänzen ist, prüft eine Zelle das Ergebnis (✓ oder ✗ mit Sollwert).
-Danach folgen gestufte Tipps und die Lösung, zugeklappt und mit eigenen Namen
-(`suche_mit_grenze_loesung`), damit sie beim *Alle ausführen* nichts überschreibt. Gemessen wird
+15 min, zu zweit. Gestartet wird mit *Laufzeit → Alle ausführen*; im gelieferten Zustand wirft
+keine Zelle einen Fehler, und jede Zelle zum Eintragen hat einen Startwert. Aufgaben mit Vermutung
+sagen „bevor ihr die Ausgabe … anseht“. Wo Code zu ergänzen ist, prüft eine Zelle das Ergebnis
+(✓ oder ✗ mit Sollwert). Danach folgen gestufte Tipps und die Lösung, zugeklappt als Text mit
+Code zum Kopieren und dem Ergebnis aus einem echten Lauf, damit *Alle ausführen* nichts verrät. Gemessen wird
 diese Suche am zweiten Tag in `08-suche-messen`.
 
 ## Starten
@@ -136,7 +138,7 @@ Bettet jeden Chunk zweimal ein, mit `passage: ` und ohne, und speichert float16.
 - In Colab (frische Laufzeit, Gratis-CPU, „Alle ausführen“, 2026-11-04) lief das Notebook ohne
   Fehler, samt Download in rund einer Minute. Die Zeiten pro Schritt in der Tabelle oben sind
   geschätzt. Die Fassung mit nummerierten Aufgaben, Selbstkontrolle und Knobelaufgabe
-  (2026-11-06) lief bisher nur lokal.
+  (2026-11-06) und der Umbau für „Alle ausführen“ (2026-11-10) liefen bisher nur lokal.
 - Die Ergebnisse weichen leicht von der Live-Demo ab (Tabelle oben); beim Alter des Universums ist
   der beste Treffer ein anderer. Das Notebook sagt das an der Stelle, wo es auffällt.
 - `daten/HERKUNFT-ASTROPLANNER.md` verweist auf Dateien und Abschnitte von AstroPlanner, die im

@@ -15,9 +15,13 @@ Notebook wird nur der Suchtext eingebettet.
 
 15 min, zu zweit. Das Notebook läuft für sich, ohne `07-aehnlichkeitssuche`, weil Colab über
 Nacht die Laufzeit verliert. Wo Code zu ergänzen ist, prüft eine Zelle das Ergebnis (✓ oder ✗ mit
-Sollwert). Danach folgen gestufte Tipps und die Lösung, zugeklappt und mit eigenen Namen
-(`loesung_hit_rate`, `loesung_mrr`, `fehler_loesung`), damit sie beim *Alle ausführen* nichts
-überschreibt.
+Sollwert). Gestartet wird mit *Laufzeit → Alle ausführen*; im gelieferten Zustand wirft keine
+Zelle einen Fehler, und jede Zelle zum Eintragen hat einen Startwert. Nach den Selbstkontrollen
+folgen gestufte Tipps und die Lösung, zugeklappt als Text mit Code zum Kopieren und dem Ergebnis
+aus einem echten Lauf, damit *Alle ausführen* nichts verrät. Als Code-Zelle bleiben nur
+`loesung_hit_rate` und `loesung_mrr`, weil der Vergleich mit dem Java-Lauf sie braucht; sie
+definieren nur und geben nichts aus. Die Zelle zu Aufgabe 4 meldet eine falsch geschriebene
+Fundstelle.
 
 ## Starten
 
@@ -121,8 +125,8 @@ einer Stufe.
 - In Colab (frische Laufzeit, Gratis-CPU, „Alle ausführen“, 2026-11-04) lief das Notebook ohne
   Fehler, mit denselben Werten wie lokal (Hit Rate@5 0,95, MRR@5 0,90), samt Verbinden und
   Modell-Download in 49 s. Die Zeiten pro Schritt in der Tabelle oben sind geschätzt. Die Fassung
-  mit nummerierten Aufgaben, Selbstkontrollen und Knobelaufgabe (2026-11-06) lief bisher nur
-  lokal.
+  mit nummerierten Aufgaben, Selbstkontrollen und Knobelaufgabe (2026-11-06) und der Umbau für
+  „Alle ausführen“ (2026-11-10) liefen bisher nur lokal.
 - Die Ergebnisse weichen leicht vom Java-Lauf ab (Tabelle oben). Das Notebook sagt das an der
   Stelle, wo es auffällt.
 - `daten/HERKUNFT-ASTROPLANNER.md` verweist auf Dateien und Abschnitte von AstroPlanner, die im
