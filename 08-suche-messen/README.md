@@ -37,10 +37,10 @@ plus 17 MB Tokenizer) in den Cache unter `~/.cache/huggingface/`; danach braucht
 
 | Datei | Inhalt |
 |---|---|
-| `suche_messen.ipynb` | Übung am zweiten Tag, Ausgaben aus einem echten Lauf (die Aufgabenzellen zu Schritt 4 und zur Knobelaufgabe zeigen 0, weil die Funktionen dort noch leer sind) |
+| `suche_messen.ipynb` | Übung am zweiten Tag, Ausgaben aus einem echten Lauf (die Aufgabenzellen zu Aufgabe 2 und 3 und zur Knobelaufgabe zeigen 0, weil die Funktionen dort noch leer sind) |
 | `helfer.py` | Modell laden, Text einbetten (Mean Pooling, Normierung), Daten laden, Treffer drucken |
 | `index/mit_praefix.npy` | Vektoren der 643 Chunks mit `passage: `, 643 × 384, float16, 494 KB |
-| `index/ohne_praefix.npy` | dieselben Chunks ohne Präfix, für Schritt 6 |
+| `index/ohne_praefix.npy` | dieselben Chunks ohne Präfix, für die Messung ohne Präfixe |
 | `daten/chunks.json` | die 643 Chunks: Dokument-Id, Titel, Abschnitt, Thema, Text |
 | `daten/questions.json` | 20 Testfragen mit Fundstellen und 3 ohne, Stand 2026-10-05 |
 | `daten/manifest.json` | die 48 Dokumente mit Quelle (Wikipedia-URL), Revision und Lizenz |

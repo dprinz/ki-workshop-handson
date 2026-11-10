@@ -5,7 +5,7 @@ Tokenizern wie auf der Folie „Token sind keine Wörter“, Qwen2.5 und GPT-2. 
 Tokenizer-Dateien, kein Modell. Zu zweit, 10 Minuten, direkt nach dieser Folie in der LLM-Mechanik
 am ersten Vormittag.
 
-Fünf Aufgaben, jede steht im Notebook an der Stelle, an der man sie macht; sie werden von der
+Fünf Aufgaben, jede als eigener Abschnitt an der Stelle im Notebook, an der man sie macht; sie werden von der
 ersten zur letzten etwas schwieriger.
 
 - **Für alle, rund 7 Minuten:** (1) Tokenizer laden und die Beispiele der Folie wiedererkennen,
@@ -41,7 +41,7 @@ vorhanden. `torch` steht in `pyproject.toml` nur, damit `transformers` lokal nic
 
 | Datei | Inhalt |
 |---|---|
-| `tokenizer.ipynb` | das Notebook mit fünf Aufgaben, Ausgaben aus einem echten Lauf |
+| `tokenizer.ipynb` | das Notebook mit fünf Aufgaben, jede ein eigener Abschnitt, Ausgaben aus einem echten Lauf |
 | `helfer.py` | `zeige(text, *tokenizer)`: Token abwechselnd hinterlegt, Leerzeichen als ·, Anzahl und IDs, wie die Live-Komponente auf der Folie |
 
 ## Tokenizer

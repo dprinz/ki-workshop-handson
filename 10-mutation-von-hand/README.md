@@ -35,7 +35,7 @@ JupyterLab nur die Standardbibliothek.
 
 | Datei | Inhalt |
 |---|---|
-| `mutation_von_hand.ipynb` | das Notebook mit drei Schritten und Bonus, Aufgaben 1–5, Ausgaben aus einem echten Lauf |
+| `mutation_von_hand.ipynb` | das Notebook mit den Aufgaben 1–5 (drei für alle, zwei Bonus), Ausgaben aus einem echten Lauf |
 | `spezifikation.md` | die Spezifikation des Parsers, aus der der Agent die Tests geschrieben hat; keine Obergrenze |
 | `sse_parser.py` | der Parser; das Notebook schreibt ihn mit `%%writefile` aus der Zelle, in der die Teilnehmer die Fehler einbauen |
 | `test_sse_parser.py` | die 61 generierten Tests, unverändert aus dem Lauf unten |

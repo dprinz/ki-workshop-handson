@@ -8,7 +8,7 @@ Geplant als Übung zur Wahl am ersten Tag, nach der Folie zum Gradienten, 15 min
 Colab. Die fünf Aufgaben stehen im Notebook an der Stelle, an der man sie macht, und werden
 von der ersten zur letzten etwas schwieriger. Für alle (Aufgaben 1 bis 3): Grundfall und
 zufällige Labels, jeweils zuerst vermuten, dann ablesen; danach rechnet jedes Paar ein
-Gegenmittel und vergleicht es mit der Tabelle im Notebook. Dafür steht in Abschnitt 4 die
+Gegenmittel und vergleicht es mit der Tabelle im Notebook. Dafür steht in Aufgabe 3 die
 Variable `VARIANTE` (`"dropout"`, `"weight_decay"` oder `"mehr_daten"`), der Raum vergleicht
 danach die Endwerte per Handzeichen. Alle Gegenmittel nacheinander wären in Colab zu lang.
 Bonus: eine zweite Variante oder eigene Werte (Aufgabe 4) und als Knobelaufgabe Early Stopping
@@ -40,7 +40,7 @@ sofort, die Zelle mit eigenen Werten so lange wie ein Lauf.
 
 | Datei | Inhalt |
 |---|---|
-| `overfitting.ipynb` | das Notebook mit fünf Abschnitten und fünf Aufgaben, Ausgaben aus einem echten Lauf mit `VARIANTE = "weight_decay"`; die Zelle zu Aufgabe 5 zeigt das leere Gerüst, die Lösung darunter das Ergebnis |
+| `overfitting.ipynb` | das Notebook mit fünf Aufgaben, jede ein eigener Abschnitt, Ausgaben aus einem echten Lauf mit `VARIANTE = "weight_decay"`; die Zelle zu Aufgabe 5 zeigt das leere Gerüst, die Lösung darunter das Ergebnis |
 | `helfer.py` | Ziffern, Kurven und Endwerte zeigen, damit das Notebook das Training zeigt und nicht Matplotlib, und die Funktion aus Aufgabe 5 gegen eine Referenz prüfen |
 | `daten/mnist-auszug.npz` | die ersten 10'000 Trainingsbilder und die letzten 10'000 als Validierung, aus dem MNIST-Trainingsset |
 
@@ -50,7 +50,7 @@ MNIST: Yann LeCun, Corinna Cortes, Christopher J. C. Burges, CC BY-SA 3.0.
 
 Mittelwerte über fünf Seeds, 150 Epochen mit 1'000 Bildern oder 15 Epochen mit 10'000, also gleich
 viele gesehene Bilder. Im Notebook steht ein Seed, die Zahlen weichen dort leicht ab. Die Tabelle
-steht auch im Notebook unter Abschnitt 4, damit die Paare ihre Variante mit den anderen
+steht auch im Notebook unter Aufgabe 3, damit die Paare ihre Variante mit den anderen
 vergleichen können.
 
 | Lauf | Loss-Minimum | Loss am Ende | Accuracy am Ende |

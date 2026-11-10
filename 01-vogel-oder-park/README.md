@@ -4,7 +4,7 @@ Kleines Jupyter-Notebook für den KI-Workshop: Ein vortrainiertes Bildmodell ler
 Vögeln von Fotos von Parks und Landschaften zu unterscheiden. Es läuft am ersten Workshop-Tag
 direkt nach dem xkcd-Comic „Tasks“, bevor die Grundlagen erklärt sind. Geplant als erste Übung:
 Die Teilnehmer führen es zu zweit in Colab aus, 15 min. Die fünf Aufgaben stehen oben im
-Notebook und noch einmal an der Stelle, an der man sie macht. Für alle: alles ausführen und die
+Notebook als Liste und jede als eigener Abschnitt an der Stelle, an der man sie macht. Für alle: alles ausführen und die
 Anzahl richtiger Bilder ablesen, die schwierigen Fälle ansehen, ein eigenes Foto testen (das Beispielfoto
 läuft ohne Änderung). Bonus: Parkfotos verwischen, bis das Modell sie für Vögel hält, und als
 Knobelaufgabe herausfinden, warum. Die Idee
@@ -43,14 +43,14 @@ Das Notebook rechnet auf der GPU, wenn eine da ist (CUDA, auf dem Mac MPS), sons
 
 | Datei | Inhalt |
 |---|---|
-| `vogel_oder_park.ipynb` | das Notebook mit den fünf Schritten und fünf Aufgaben, Ausgaben aus einem echten Lauf |
+| `vogel_oder_park.ipynb` | das Notebook mit den fünf Schritten und fünf Aufgaben, jede ein eigener Abschnitt, Ausgaben aus einem echten Lauf |
 | `kreuzvalidierung.ipynb` | Wie viel die 39 von 40 wert sind: 100 Splits, Cross-Validation, Varianten vergleichen. Nicht im Workshop eingeplant |
 | `was_hat_es_gelernt.ipynb` | Worauf das Modell schaut, Verdecken, Zoom, Unschärfe, kleiner Vogel im Park. Live am Ende der Grundlagen |
 | `helfer.py` | Bilder laden und anzeigen, ein eigenes Foto holen, damit das Notebook den Ablauf zeigt und nicht HTTP-Aufrufe |
 | `daten/` | 100 Vögel, 100 Parks, verkleinert auf 400 Pixel |
-| `beispiel/kohlmeise.jpg` | Beispielfoto für die letzte Zelle (Kohlmeise, CC0) |
+| `beispiel/kohlmeise.jpg` | Beispielfoto für die Zelle zu Aufgabe 3 (Kohlmeise, CC0) |
 | `probe/` | acht schwierige Fälle, die weder im Training noch in der Validierung vorkommen; lokal kann hier auch ein eigenes Foto liegen |
-| `eigene/` | Fotos aus der letzten Zelle, per URL geladen oder in Colab hochgeladen; nicht im Repo |
+| `eigene/` | Fotos aus der Zelle zu Aufgabe 3, per URL geladen oder in Colab hochgeladen; nicht im Repo |
 | `daten/quellen.csv` | Urheber, Lizenz und Quelle jedes Bildes, auch der schwierigen Fälle |
 
 ## Modell
@@ -85,7 +85,7 @@ Server mit 429 (zu viele Anfragen). Eigene Fotos per URL können genauso scheite
 
 Die Download-Zelle lädt nichts, solange die Bilder im Ordner liegen. Das Notebook läuft deshalb
 ohne Netz, wenn die Modellgewichte einmal geladen sind (`~/.cache/torch/hub/checkpoints/`). Netz
-braucht nur ein eigenes Foto per URL; ohne meldet die letzte Zelle „Keine Verbindung“.
+braucht nur ein eigenes Foto per URL; ohne meldet die Zelle zu Aufgabe 3 „Keine Verbindung“.
 Wer den Download sehen will, entfernt `daten/` und lässt die Zelle laufen; die Bilder sind dann
 ungeprüft. `git restore daten` holt den durchgesehenen Stand zurück.
 
