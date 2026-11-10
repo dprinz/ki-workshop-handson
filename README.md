@@ -2,6 +2,7 @@
 
 Notebooks aus dem Workshop „KI vom Perzeptron zum LLM“, zum Ausführen in Google Colab oder lokal.
 Die gespeicherten Ausgaben stammen aus einem Lauf auf einem MacBook Pro mit M3 Pro.
+Leer sind die Zellen, zu denen ihr vorher vermuten sollt: Ihr Ergebnis seht ihr erst nach dem Ausführen.
 
 Testversion: Inhalt und Aufbau ändern sich noch.
 

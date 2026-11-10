@@ -41,7 +41,8 @@ rechnet die Funktion `neuron` mit vier Fällen durch (die zwei von der Folie, zw
 Eingaben), `pruefe_gewicht` meldet die Summe und ob genau ein Gewicht geändert wurde, die
 XOR-Zellen setzen ✓ oder ✗ hinter jede Eingabe. Die gespeicherten Ausgaben der Aufgabenzellen
 zeigen deshalb das unfertige Gerüst (zum Beispiel „2 von 4 Fällen richtig“), die zugeklappten
-Lösungszellen darunter das richtige Ergebnis. Vor jeder Lösung liegen ein oder zwei zugeklappte
+Lösungszellen darunter das richtige Ergebnis. Leer sind die zwei Zellen zum Vermuten in den Python-Grundlagen und die
+Zellen der Knobelaufgabe mit ReLU, damit keine Ausgabe die Vermutung vorwegnimmt. Vor jeder Lösung liegen ein oder zwei zugeklappte
 Tipps. Die Lösungen arbeiten mit eigenen Namen (`neuron_loesung`, `x_folie`, `y_loesung`,
 `varianten_loesung`), damit sie beim „Alle ausführen“ nichts überschreiben, was die Teilnehmer
 geschrieben haben.
