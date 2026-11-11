@@ -1,5 +1,6 @@
-# Die Texte, in denen die Suche sucht: Infos zum Workshop, ein Text pro Thema.
-# Zeiten wie im Zeitplan des Workshops. Ändert sich der Zeitplan, hier nachziehen.
+# Die Texte, in denen die Suche sucht: Infos zum Workshop, ein Text pro Thema, danach ein Text pro Übung.
+# Zeiten wie im Zeitplan des Workshops, Übungen wie im README des Hands-on-Repos. Ändert sich eines davon,
+# hier nachziehen.
 
 TEXTE = [
     "Ablauf erster Tag: Der erste Tag dauert von 9 bis 16 Uhr. Am Vormittag geht es um die Grundlagen: "
@@ -45,4 +46,21 @@ TEXTE = [
     "Fragerunden: Am ersten Tag gibt es nach den Grundlagen eine Fragerunde von 10 Minuten, am zweiten Tag "
     "eine nach dem Teil AI Engineering. Am Ende des Workshops bleibt Zeit für Fragen zum Ganzen und für "
     "Feedback.",
+
+    # Ein Text pro Übung. Aufgabe 3 fragt nach einer Übung über ihre Nummer.
+    "Übung 1 „Vogel oder Park“: Ein vortrainiertes Bildmodell lernt, Vögel von Parks zu unterscheiden. "
+    "Läuft in Google Colab.",
+    "Übung 2 „Python am Neuron“: So viel Python, wie die Übungen brauchen; ein Neuron nachrechnen. "
+    "Läuft in Google Colab.",
+    "Übung 3 „Auswendig gelernt“: Ein Netz lernt 1'000 Ziffern auswendig. Läuft in Google Colab.",
+    "Übung 4 „Tokenizer“: Wie Sprachmodelle Text in Token zerlegen. Läuft in Google Colab.",
+    "Übung 5 „Base gegen Instruct“: Dasselbe Sprachmodell vor und nach dem Post-Training. "
+    "Läuft in Google Colab.",
+    "Übung 6 „Prompts verbessern“: Den Prompt ändern, bis die Prüfung stimmt. Läuft lokal mit Ollama.",
+    "Übung 7 „Fragen an eigene Texte“: Ein kleiner Chatbot zu Texten über den Workshop. "
+    "Läuft lokal mit Ollama.",
+    "Übung 8 „Würfeln über MCP“: Ein MCP-Tool in Java schreiben. Läuft lokal mit Ollama und Java.",
+    "Übung 9 „Mutanten fangen“: Fangen die Tests einer Schaltjahr-Funktion jeden Fehler? "
+    "Läuft in Google Colab.",
+    "Übung 10 „Passwort herauslocken“: Einem Assistenten ein Passwort entlocken. Läuft lokal mit Ollama.",
 ]

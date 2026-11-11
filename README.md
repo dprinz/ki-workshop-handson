@@ -9,7 +9,7 @@ Testversion: Inhalt und Aufbau ändern sich noch.
 ## Die Übungen
 
 Die Übungen in der Reihenfolge des Workshops. Die Nummer steht auf der Folie und vor dem Ordner.
-Jede ist für 10 bis 15 Minuten zu zweit gedacht, „Würfeln über MCP“ für 35. Die Aufgaben werden nach und nach etwas
+Jede ist für 10 bis 15 Minuten zu zweit gedacht, „Fragen an eigene Texte“ für 18, „Würfeln über MCP“ für 35. Die Aufgaben werden nach und nach etwas
 schwieriger: Aufgabe 1 ist der Einstieg, dann folgen die Aufgaben für alle und danach Bonus, meist
 mit einer Knobelaufgabe am Schluss. Im Notebook ist jede Aufgabe ein eigener Abschnitt mit ✏️, in Colab
 auch im Inhaltsverzeichnis links. Viele Aufgaben prüfen sich selbst und zeigen ✓, wenn sie
@@ -23,7 +23,7 @@ stimmen. Tipps und Lösungen liegen zugeklappt direkt nach der Aufgabe.
 | 04 | 1 | Tokenizer | Wie Qwen2.5 und GPT-2 Text in Token zerlegen | [öffnen](https://colab.research.google.com/github/dprinz/ki-workshop-handson/blob/main/04-tokenizer/tokenizer.ipynb) |
 | 05 | 1 | Base gegen Instruct | Dasselbe Sprachmodell vor und nach dem Post-Training | [öffnen](https://colab.research.google.com/github/dprinz/ki-workshop-handson/blob/main/05-base-gegen-instruct/base_und_instruct.ipynb) |
 | 06 | 1 | Prompts verbessern | Den Prompt ändern, bis die Prüfung ✓ zeigt: nur Emojis, ein Wort, Daten trennen | lokal mit Ollama |
-| 07 | 1 | Fragen an eigene Texte | Ein kleiner Chatbot: Eine Suche findet Texte zum Workshop, ein Sprachmodell antwortet damit | lokal mit Ollama |
+| 07 | 1 | Fragen an eigene Texte | Ein kleiner Chatbot: Eine Suche findet Texte zum Workshop, ein Sprachmodell antwortet damit; die Suche nach einer Übungsnummer reparieren | lokal mit Ollama |
 | 08 | 2 | Würfeln über MCP | Ein MCP-Tool in Java schreiben, im MCP Inspector ausführen, ein Spielleiter würfelt damit | lokal mit Ollama und Java, [Anleitung](08-wuerfeln-ueber-mcp/README.md) |
 | 09 | 2 | Mutanten fangen | Fangen die Tests einer Schaltjahr-Funktion jeden eingebauten Fehler? | [öffnen](https://colab.research.google.com/github/dprinz/ki-workshop-handson/blob/main/09-mutanten-fangen/mutanten_fangen.ipynb) |
 | 10 | 2 | Passwort herauslocken | Einem Assistenten ein Passwort entlocken, in fünf Stufen mit immer mehr Schutz | lokal mit Ollama |
@@ -118,7 +118,9 @@ Mehr zu Daten, Modell und bekannten Grenzen steht im README des jeweiligen Ordne
   von Anthropic in der [Fassung für Ollama](https://github.com/ivanfioravanti/prompt-eng-ollama-interactive-tutorial)
   von Ivan Fioravanti (MIT); die Aufgaben sind neu.
 - „Fragen an eigene Texte“ folgt dem Ablauf aus dem Ollama-Blog
-  [„Embedding models“](https://ollama.com/blog/embedding-models).
+  [„Embedding models“](https://ollama.com/blog/embedding-models); die Aufgaben sind neu, die zu den
+  Übungsnummern nach [„Contextual Retrieval“](https://www.anthropic.com/news/contextual-retrieval)
+  von Anthropic (Suche nach Bedeutung und nach genauen Wörtern kombiniert).
 - Der Spielleiter in „Würfeln über MCP“ stammt aus dem Tutorial
   [„Build Your Own Dungeon Master with Quarkus and LangChain4j“](https://dev.to/myfear/mastering-ai-tool-calling-with-java-build-your-own-dungeon-master-with-quarkus-and-langchain4j-2faf)
   von Markus Eisele (Apache 2.0), eingedeutscht und mit dem Würfel als MCP-Tool.
