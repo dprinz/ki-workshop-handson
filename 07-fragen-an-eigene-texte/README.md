@@ -16,8 +16,10 @@ zweit.
   dieselbe Frage ohne gemeinsames Wort („Um welche Zeit ist Lunch?“), dann eigene Formulierungen,
   freiwillig eine, bei der die Suche danebenliegt; Aufgabe 3 das Gegenstück, gleiche Wörter und
   andere Nummer: Zu „Was macht man in Übung 4?“ findet die Suche Übung 9 und 5, das Modell sagt, die
-  Texte enthielten nichts zu Übung 4. Die Teilnehmer ergänzen in `punkte` zwei Zeilen, einen Bonus
-  für Texte mit derselben Übung (`helfer.nummer` holt die Zahl aus der Frage), geprüft mit 40 Fragen;
+  Texte enthielten nichts zu Übung 4. Die Teilnehmer ergänzen in `punkte` zwei Zeilen, `if uebung in
+  text:` und einen Bonus; `helfer.uebung` holt „Übung 4“ aus der Frage, die Aufgabe erklärt `in` als
+  `contains` aus Java. Kein f-String und kein `re`, die kennen Teilnehmer ohne
+  Python nicht. Geprüft mit 40 Fragen;
   Aufgabe 4 eine Frage, deren Antwort fehlt („Gibt es am Schluss ein Zertifikat?“): Das Modell
   antwortet „Nein, im Text wird nicht erwähnt …“, und das „Nein“ steht in keinem Text; Aufgabe 5 den
   Prompt so ändern, dass das Modell bei fehlender Antwort genau „Weiss ich nicht.“ sagt, geprüft mit
@@ -85,16 +87,17 @@ Colab?“), richtige Übung auf Platz 1:
 | `punkte` | Platz 1 | unter den ersten drei |
 |---|---|---|
 | nur Ähnlichkeit | 14 | 23 |
-| `f"Übung {nummer}" in text`, Bonus 0,2 (Lösung) | 40 | 40 |
-| `f"Übung {nummer}" in text`, Bonus 0,1 | 38 | 38 |
-| `nummer in text`, Bonus 0,2 | 36 | 40 |
+| `uebung in text`, Bonus 0,2 (Lösung) | 40 | 40 |
+| `uebung in text`, Bonus 0,1 | 38 | 38 |
+| nur die Zahl im Text, Bonus 0,2 | 36 | 40 |
 | gemeinsame Wörter, 0,02 je Wort | 15 | 27 |
 
 Mit Bonus 0,1 scheitern „Läuft Übung 8 in Colab?“ und „Läuft Übung 10 in Colab?“: Die Übungen, die
-in Colab laufen, liegen dort mehr als 0,1 vorne. Mit der Zahl allein scheitert Übung 1, weil „1“ auch
-in „1'000 Ziffern“ (Übung 3) und in Uhrzeiten steht. Gemeinsame Wörter helfen nicht, weil „Übung“,
-„in“ und „was“ in vielen Texten stehen. Die Zeilen ab 0,1 nennt die Lösung als Stellen, an denen man
-hängen bleibt; Tipp 2 führt auf beide.
+in Colab laufen, liegen dort mehr als 0,1 vorne. Die Lösung nennt das als Stelle, an der man hängen
+bleibt, Tipp 2 führt darauf. „Übung 1“ steht auch in „Übung 10“; beide bekommen den Bonus, und die
+Ähnlichkeit entscheidet richtig. Mit der Zahl allein, wie in einer früheren Fassung der Aufgabe,
+scheitert Übung 1, weil „1“ auch in „1'000 Ziffern“ (Übung 3) und in Uhrzeiten steht. Gemeinsame
+Wörter helfen nicht, weil „Übung“, „in“ und „was“ in vielen Texten stehen.
 
 Verworfen nach Messung (11. November 2026): eine Seite in Absätze schneiden, sodass der Absatz zum
 Mittag seinen Tag verliert (die Suche sortiert dann falsch, das Modell antwortete trotzdem richtig);

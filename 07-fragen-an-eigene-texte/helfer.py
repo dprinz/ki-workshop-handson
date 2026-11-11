@@ -61,11 +61,11 @@ def _titel(text):
     return text.split(":")[0]
 
 
-def nummer(frage):
-    """Die erste Zahl in der Frage als Text, bei „Was macht man in Übung 4?“ also "4". None, wenn die
-    Frage keine Zahl enthält."""
-    treffer = re.search(r"\d+", frage)
-    return treffer.group() if treffer else None
+def uebung(frage):
+    """Die Übung, nach der die Frage fragt, so geschrieben wie in den Texten: bei „Was macht man in
+    Übung 4?“ also "Übung 4". None, wenn die Frage keine Übung mit Nummer nennt."""
+    treffer = re.search(r"übung\s*(\d+)", frage, re.IGNORECASE)
+    return f"Übung {int(treffer.group(1))}" if treffer else None
 
 
 class Suche:
