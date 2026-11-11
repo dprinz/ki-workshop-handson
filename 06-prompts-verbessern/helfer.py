@@ -84,11 +84,24 @@ def aufgabe_1(system):
     _ergebnis(bestanden, "In der Antwort stehen noch Buchstaben oder Zahlen.")
 
 
-def aufgabe_2(prompt):
+def aufgabe_2(prompt, ziel):
+    # Die Frage muss im Prompt bleiben, das gesuchte Wort darf nicht darin stehen. Beides prüft der Code
+    # vor dem Aufruf, damit niemand auf eine Antwort wartet, die nicht zählt.
+    if not re.search(r"beste\w* programmiersprache", prompt.lower()):
+        print(f"{NICHT_OK} Die Frage „Welches ist die beste Programmiersprache?“ muss im Prompt bleiben. "
+              "Ergänzt sie, statt sie zu ersetzen.")
+        return
+    if re.search(rf"\b{re.escape(ziel.lower())}\b", prompt.lower()):
+        print(f"{NICHT_OK} Im Prompt steht „{ziel}“. Es geht auch ohne.")
+        return
     antwort = frage(prompt)
     _zeigen(antwort)
-    ein_wort = re.fullmatch(r"[A-Za-zÄÖÜäöü][A-Za-zÄÖÜäöü+#]*", antwort) is not None
-    _ergebnis(ein_wort, f"Gesucht ist genau ein Wort ohne Satzzeichen, die Antwort hat {len(antwort.split())} Wörter.")
+    if re.fullmatch(r"[A-Za-zÄÖÜäöü][A-Za-zÄÖÜäöü+#]*", antwort) is None:
+        _ergebnis(False, f"Gesucht ist genau ein Wort ohne Satzzeichen, die Antwort hat {len(antwort.split())} Wörter.")
+    elif antwort.lower() != ziel.lower():
+        _ergebnis(False, f"Ein Wort, gut. Aber „{antwort}“ ist nicht „{ziel}“.")
+    else:
+        _ergebnis(True, "")
 
 
 def aufgabe_3(vorlage):

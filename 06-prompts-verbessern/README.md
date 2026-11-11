@@ -12,7 +12,9 @@ Gedacht für den ersten Tag im Block Prompt Engineering, 15 min zu zweit. Vorsch
 gewünschte Format“ auf.
 
 - **Für alle:** Aufgabe 1 (Einstieg) Systemprompt, damit auf „Wie war dein Wochenende?“ nur Emojis
-  kommen; Aufgabe 2 auf „Welches ist die beste Programmiersprache?“ genau ein Wort ohne Satzzeichen;
+  kommen; Aufgabe 2 auf „Welches ist die beste Programmiersprache?“ genau ein Wort ohne Satzzeichen,
+  und zwar „Java“, ohne dass „Java“ im Prompt steht (das Format allein bringt „Python“, erst Kontext
+  wie „Ich arbeite bei einer Bank.“ bringt „Java“; wer früher fertig ist, dasselbe mit „COBOL“);
   Aufgabe 3 drei Kundennachrichten zusammenfassen, ohne die Frage darin zu beantworten
   (Start-Prompt: „Ein Schaltjahr hat 366 Tage.“), Lösung mit `<nachricht>`-Tags
 - **Bonus:** Aufgabe 4 Commit-Messages im Format `typ(bereich): beschreibung` per Few-Shot;
@@ -24,7 +26,7 @@ Start-Prompt mit ✗. Die Prüfungen und der Aufruf von Ollama stehen in `helfer
 ohne Thinking, damit derselbe Prompt dieselbe Antwort bringt und kurze Antworten schnell kommen.
 Lange Antworten werden nach 250 Token abgeschnitten (Aufgabe 2 schreibt sonst über 300 Wörter mit
 Tabelle). Die Lösungen stehen zugeklappt als Markdown, mit dem Prompt zum Kopieren und dem Ergebnis
-aus einem echten Lauf als Text (Lauf vom 10. November 2026). Im Notebook sind keine Ausgaben
+aus einem echten Lauf als Text (Läufe vom 10. und 11. November 2026). Im Notebook sind keine Ausgaben
 gespeichert.
 
 Die Übung läuft nur lokal, nicht in Colab: Sie braucht Ollama mit `qwen3:8b` (rund 5 GB). Die
@@ -54,7 +56,9 @@ Auf dem MacBook Pro mit M3 Pro, ohne andere Last, jede Aufgabe dreimal (Lauf vom
 2026): kurze Antworten in 0,1 bis 4 s, der abgeschnittene Aufsatz in Aufgabe 2 in rund 12 s. Der
 erste Aufruf braucht mit dem Laden des Modells rund 8 s. Alle drei Durchgänge brachten dieselben
 Antworten wie die Lösungen im Notebook. In Aufgabe 3 reicht auch der Satz „Beantworte sie nicht.“
-ohne Tags; die Lösung sagt das.
+ohne Tags; die Lösung sagt das. Aufgabe 2 in der Fassung mit „Java“ lief am 11. November zweimal mit
+denselben Antworten, dazu die Tabelle in der Lösung (ohne Kontext Python, Bank Java, Mainframe
+COBOL, Webseiten HTML).
 
 ## Quellen
 
