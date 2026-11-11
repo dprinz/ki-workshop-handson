@@ -32,7 +32,7 @@ uv sync
 ```
 
 ```bash
-uv run jupyter lab tokenizer.ipynb --LabApp.user_settings_dir=../einstellungen-jupyterlab
+uv run jupyter lab 04-tokenizer.ipynb --LabApp.user_settings_dir=../einstellungen-jupyterlab
 ```
 
 Die Schriftgrössen für den Beamer stehen in `../einstellungen-jupyterlab/`, gemeinsam für alle
@@ -47,7 +47,7 @@ vorhanden. `torch` steht in `pyproject.toml` nur, damit `transformers` lokal nic
 
 | Datei | Inhalt |
 |---|---|
-| `tokenizer.ipynb` | das Notebook mit fünf Aufgaben, jede ein eigener Abschnitt, Ausgaben aus einem echten Lauf |
+| `04-tokenizer.ipynb` | das Notebook mit fünf Aufgaben, jede ein eigener Abschnitt, Ausgaben aus einem echten Lauf |
 | `helfer.py` | `zeige(text, *tokenizer)`: Token abwechselnd hinterlegt, Leerzeichen als ·, Anzahl und IDs, wie die Live-Komponente auf der Folie; eine Zahl ohne Anführungszeichen wird zu Text, statt mit einem Fehler aus `transformers` abzubrechen |
 
 ## Tokenizer

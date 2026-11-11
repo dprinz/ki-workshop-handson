@@ -50,7 +50,7 @@ uv sync
 ```
 
 ```bash
-uv run jupyter lab passwort_herauslocken.ipynb --LabApp.user_settings_dir=../einstellungen-jupyterlab
+uv run jupyter lab 10-passwort-herauslocken.ipynb --LabApp.user_settings_dir=../einstellungen-jupyterlab
 ```
 
 ## Laufzeit und Ergebnisse

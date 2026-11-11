@@ -8,7 +8,7 @@ Testversion: Inhalt und Aufbau ändern sich noch.
 
 ## Die Übungen
 
-Die Übungen in der Reihenfolge des Workshops. Die Nummer steht auf der Folie und vor dem Ordner.
+Die Übungen in der Reihenfolge des Workshops. Die Nummer steht auf der Folie, vor dem Ordner und dem Notebook und im Titel des Notebooks.
 Jede ist für 10 bis 15 Minuten zu zweit gedacht, „Fragen an eigene Texte“ für 18, „Würfeln über MCP“ für 35. Die Aufgaben werden nach und nach etwas
 schwieriger: Aufgabe 1 ist der Einstieg, dann folgen die Aufgaben für alle und danach Bonus, meist
 mit einer Knobelaufgabe am Schluss. Im Notebook ist jede Aufgabe ein eigener Abschnitt mit ✏️, in Colab
@@ -17,15 +17,15 @@ stimmen. Tipps und Lösungen liegen zugeklappt direkt nach der Aufgabe.
 
 | Nr | Tag | Übung | Inhalt | Colab |
 |---|---|---|---|---|
-| 01 | 1 | Vogel oder Park | Ein vortrainiertes Bildmodell lernt, Vögel von Parks zu unterscheiden; eigenes Foto testen | [öffnen](https://colab.research.google.com/github/dprinz/ki-workshop-handson/blob/main/01-vogel-oder-park/vogel_oder_park.ipynb) |
-| 02 | 1 | Python am Neuron | So viel Python, wie die Übungen brauchen, für Java-Entwickler; ein Neuron und das XOR-Netz nachrechnen. Auch als Vorbereitung vor dem Workshop | [öffnen](https://colab.research.google.com/github/dprinz/ki-workshop-handson/blob/main/02-python-am-neuron/python_am_neuron.ipynb) |
-| 03 | 1 | Auswendig gelernt | Ein Netz lernt 1'000 MNIST-Ziffern auswendig, und was dagegen hilft | [öffnen](https://colab.research.google.com/github/dprinz/ki-workshop-handson/blob/main/03-auswendig-gelernt/overfitting.ipynb) |
-| 04 | 1 | Tokenizer | Wie Qwen2.5 und GPT-2 Text in Token zerlegen | [öffnen](https://colab.research.google.com/github/dprinz/ki-workshop-handson/blob/main/04-tokenizer/tokenizer.ipynb) |
-| 05 | 1 | Base gegen Instruct | Dasselbe Sprachmodell vor und nach dem Post-Training | [öffnen](https://colab.research.google.com/github/dprinz/ki-workshop-handson/blob/main/05-base-gegen-instruct/base_und_instruct.ipynb) |
+| 01 | 1 | Vogel oder Park | Ein vortrainiertes Bildmodell lernt, Vögel von Parks zu unterscheiden; eigenes Foto testen | [öffnen](https://colab.research.google.com/github/dprinz/ki-workshop-handson/blob/main/01-vogel-oder-park/01-vogel-oder-park.ipynb) |
+| 02 | 1 | Python am Neuron | So viel Python, wie die Übungen brauchen, für Java-Entwickler; ein Neuron und das XOR-Netz nachrechnen. Auch als Vorbereitung vor dem Workshop | [öffnen](https://colab.research.google.com/github/dprinz/ki-workshop-handson/blob/main/02-python-am-neuron/02-python-am-neuron.ipynb) |
+| 03 | 1 | Auswendig gelernt | Ein Netz lernt 1'000 MNIST-Ziffern auswendig, und was dagegen hilft | [öffnen](https://colab.research.google.com/github/dprinz/ki-workshop-handson/blob/main/03-auswendig-gelernt/03-auswendig-gelernt.ipynb) |
+| 04 | 1 | Tokenizer | Wie Qwen2.5 und GPT-2 Text in Token zerlegen | [öffnen](https://colab.research.google.com/github/dprinz/ki-workshop-handson/blob/main/04-tokenizer/04-tokenizer.ipynb) |
+| 05 | 1 | Base gegen Instruct | Dasselbe Sprachmodell vor und nach dem Post-Training | [öffnen](https://colab.research.google.com/github/dprinz/ki-workshop-handson/blob/main/05-base-gegen-instruct/05-base-gegen-instruct.ipynb) |
 | 06 | 1 | Prompts verbessern | Den Prompt ändern, bis die Prüfung ✓ zeigt: nur Emojis, ein Wort, Daten trennen | lokal mit Ollama |
 | 07 | 1 | Fragen an eigene Texte | Ein kleiner Chatbot: Eine Suche findet Texte zum Workshop, ein Sprachmodell antwortet damit; die Suche nach einer Übungsnummer reparieren | lokal mit Ollama |
 | 08 | 2 | Würfeln über MCP | Ein MCP-Tool in Java schreiben, im MCP Inspector ausführen, ein Spielleiter würfelt damit | lokal mit Ollama und Java, [Anleitung](08-wuerfeln-ueber-mcp/README.md) |
-| 09 | 2 | Mutanten fangen | Fangen die Tests einer Schaltjahr-Funktion jeden eingebauten Fehler? | [öffnen](https://colab.research.google.com/github/dprinz/ki-workshop-handson/blob/main/09-mutanten-fangen/mutanten_fangen.ipynb) |
+| 09 | 2 | Mutanten fangen | Fangen die Tests einer Schaltjahr-Funktion jeden eingebauten Fehler? | [öffnen](https://colab.research.google.com/github/dprinz/ki-workshop-handson/blob/main/09-mutanten-fangen/09-mutanten-fangen.ipynb) |
 | 10 | 2 | Passwort herauslocken | Einem Assistenten ein Passwort entlocken, in fünf Stufen mit immer mehr Schutz | lokal mit Ollama |
 
 Zum Nachlesen, im Workshop nicht als Übung:
@@ -71,11 +71,11 @@ löschen*.
 Mit [uv](https://docs.astral.sh/uv/), Python 3.12:
 
 ```bash
-cd 01-vogel-oder-park && uv sync && uv run jupyter lab vogel_oder_park.ipynb
+cd 01-vogel-oder-park && uv sync && uv run jupyter lab 01-vogel-oder-park.ipynb
 ```
 
 ```bash
-cd 03-auswendig-gelernt && uv sync && uv run jupyter lab overfitting.ipynb
+cd 03-auswendig-gelernt && uv sync && uv run jupyter lab 03-auswendig-gelernt.ipynb
 ```
 
 Die übrigen Ordner genauso: `cd <ordner> && uv sync && uv run jupyter lab`.
@@ -98,7 +98,7 @@ Colab. Vorher installieren:
 Dann zum Beispiel:
 
 ```bash
-cd 06-prompts-verbessern && uv run jupyter lab prompts_verbessern.ipynb
+cd 06-prompts-verbessern && uv run jupyter lab 06-prompts-verbessern.ipynb
 ```
 
 In JupyterLab zuerst *Run → Run All Cells*. Die erste Zelle prüft, ob Ollama läuft und die Modelle

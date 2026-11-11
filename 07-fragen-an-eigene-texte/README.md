@@ -38,7 +38,7 @@ Colab geht nicht: Die Übung braucht Ollama auf dem Laptop.
 
 ## Dateien
 
-- `fragen_an_eigene_texte.ipynb`: das Notebook, ohne gespeicherte Ausgaben
+- `07-fragen-an-eigene-texte.ipynb`: das Notebook, ohne gespeicherte Ausgaben
 - `texte.py`: die 14 Texte zum Workshop, ein Text pro Thema, danach ein Text pro Übung
 - `helfer.py`: Prüfung von Ollama, Suche (`Suche`), Anzeige der Embeddings, Antwort, Prüfungen von
   Aufgabe 3 (`nummern_pruefen`) und Aufgabe 5 (`pruefen`)
@@ -133,7 +133,7 @@ uv sync
 ```
 
 ```bash
-uv run jupyter lab fragen_an_eigene_texte.ipynb --LabApp.user_settings_dir=../einstellungen-jupyterlab
+uv run jupyter lab 07-fragen-an-eigene-texte.ipynb --LabApp.user_settings_dir=../einstellungen-jupyterlab
 ```
 
 Vorher Ollama starten und die Modelle holen:

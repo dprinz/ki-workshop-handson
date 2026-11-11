@@ -22,7 +22,7 @@ uv sync
 ```
 
 ```bash
-uv run jupyter lab overfitting.ipynb --LabApp.user_settings_dir=../einstellungen-jupyterlab
+uv run jupyter lab 03-auswendig-gelernt.ipynb --LabApp.user_settings_dir=../einstellungen-jupyterlab
 ```
 
 Die Schriftgrössen für den Beamer stehen in `../einstellungen-jupyterlab/`, gemeinsam für alle Workshop-Labs.
@@ -41,7 +41,7 @@ braucht kein Netz.
 
 | Datei | Inhalt |
 |---|---|
-| `overfitting.ipynb` | das Notebook mit vier Aufgaben, jede ein eigener Abschnitt; gespeicherte Ausgaben aus einem echten Lauf nur dort, wo sie nichts vorwegnehmen: Ziffern, gemischte Labels, der Hinweis der noch leeren Zelle in Aufgabe 4 |
+| `03-auswendig-gelernt.ipynb` | das Notebook mit vier Aufgaben, jede ein eigener Abschnitt; gespeicherte Ausgaben aus einem echten Lauf nur dort, wo sie nichts vorwegnehmen: Ziffern, gemischte Labels, der Hinweis der noch leeren Zelle in Aufgabe 4 |
 | `helfer.py` | Ziffern, Kurven und Endwerte zeigen, damit das Notebook das Training zeigt und nicht Matplotlib |
 | `daten/mnist-auszug.npz` | die ersten 10'000 Trainingsbilder und die letzten 10'000 als Validierung, aus dem MNIST-Trainingsset |
 

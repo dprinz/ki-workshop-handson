@@ -19,7 +19,7 @@ Ende eine Zelle für einen eigenen Prompt, ohne Aufgabe.
 
 ## Welches Modell
 
-`base_und_instruct.ipynb` wählt in der ersten Code-Zelle:
+`05-base-gegen-instruct.ipynb` wählt in der ersten Code-Zelle:
 
 | Umgebung | Modelle | Gerät |
 |---|---|---|
@@ -46,13 +46,13 @@ uv sync
 ```
 
 ```bash
-uv run jupyter lab base_und_instruct.ipynb --LabApp.user_settings_dir=../einstellungen-jupyterlab
+uv run jupyter lab 05-base-gegen-instruct.ipynb --LabApp.user_settings_dir=../einstellungen-jupyterlab
 ```
 
 Lokal mit 1,5B auf dem Mac:
 
 ```bash
-MODELL_GROESSE=1.5B uv run jupyter lab base_und_instruct.ipynb --LabApp.user_settings_dir=../einstellungen-jupyterlab
+MODELL_GROESSE=1.5B uv run jupyter lab 05-base-gegen-instruct.ipynb --LabApp.user_settings_dir=../einstellungen-jupyterlab
 ```
 
 Beim ersten Start lädt `transformers` die Modelle von Hugging Face in `~/.cache/huggingface`
@@ -62,7 +62,7 @@ Beim ersten Start lädt `transformers` die Modelle von Hugging Face in `~/.cache
 
 | Datei | Inhalt |
 |---|---|
-| `base_und_instruct.ipynb` | Übung Base gegen Instruct, Ausgaben aus dem Lauf mit 1,5B auf dem Mac |
+| `05-base-gegen-instruct.ipynb` | Übung Base gegen Instruct, Ausgaben aus dem Lauf mit 1,5B auf dem Mac |
 | `helfer.py` | Gerät und Grösse wählen, Modelle laden, Text erzeugen und ausgeben, Wahrscheinlichkeit einer Fortsetzung, Balken zeichnen |
 | `probelauf/qwen2.5-1.5B.md` | Ausgaben des Laufs mit 1,5B, für den Anhang |
 | `probelauf/qwen2.5-0.5B.md` | Ausgaben eines Laufs mit 0,5B auf der CPU, für den Anhang |

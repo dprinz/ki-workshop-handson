@@ -47,7 +47,7 @@ uv sync
 ```
 
 ```bash
-uv run jupyter lab prompts_verbessern.ipynb --LabApp.user_settings_dir=../einstellungen-jupyterlab
+uv run jupyter lab 06-prompts-verbessern.ipynb --LabApp.user_settings_dir=../einstellungen-jupyterlab
 ```
 
 ## Laufzeit

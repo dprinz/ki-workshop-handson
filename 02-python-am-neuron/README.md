@@ -29,7 +29,7 @@ uv sync
 ```
 
 ```bash
-uv run jupyter lab python_am_neuron.ipynb --LabApp.user_settings_dir=../einstellungen-jupyterlab
+uv run jupyter lab 02-python-am-neuron.ipynb --LabApp.user_settings_dir=../einstellungen-jupyterlab
 ```
 
 In Colab braucht es nichts ausser dem Notebook: NumPy ist dort installiert, Daten gibt es keine.
@@ -38,7 +38,7 @@ In Colab braucht es nichts ausser dem Notebook: NumPy ist dort installiert, Date
 
 | Datei | Inhalt |
 |---|---|
-| `python_am_neuron.ipynb` | das Notebook, Ausgaben aus einem echten lokalen Lauf |
+| `02-python-am-neuron.ipynb` | das Notebook, Ausgaben aus einem echten lokalen Lauf |
 | `pyproject.toml`, `uv.lock` | Python 3.12, JupyterLab, NumPy |
 
 Die Aufgabenzellen enthalten ein lauffähiges Gerüst und prüfen sich selbst: `pruefe_neuron`

@@ -21,7 +21,7 @@ uv sync
 ```
 
 ```bash
-uv run jupyter lab vogel_oder_park.ipynb --port 8891 --ServerApp.port_retries=0 --IdentityProvider.token=ki-workshop --LabApp.user_settings_dir=../einstellungen-jupyterlab
+uv run jupyter lab 01-vogel-oder-park.ipynb --port 8891 --ServerApp.port_retries=0 --IdentityProvider.token=ki-workshop --LabApp.user_settings_dir=../einstellungen-jupyterlab
 ```
 
 Die Schriftgrössen für den Beamer stehen in `../einstellungen-jupyterlab/`, gemeinsam für alle Workshop-Labs.
@@ -47,7 +47,7 @@ Das Notebook rechnet auf der GPU, wenn eine da ist (CUDA, auf dem Mac MPS), sons
 
 | Datei | Inhalt |
 |---|---|
-| `vogel_oder_park.ipynb` | das Notebook mit den fünf Schritten und fünf Aufgaben, jede ein eigener Abschnitt, Ausgaben aus einem echten Lauf |
+| `01-vogel-oder-park.ipynb` | das Notebook mit den fünf Schritten und fünf Aufgaben, jede ein eigener Abschnitt, Ausgaben aus einem echten Lauf |
 | `kreuzvalidierung.ipynb` | Wie viel die 39 von 40 wert sind: 100 Splits, Cross-Validation, Varianten vergleichen. Nicht im Workshop eingeplant |
 | `was_hat_es_gelernt.ipynb` | Worauf das Modell schaut, Verdecken, Zoom, Unschärfe, kleiner Vogel im Park. Live am Ende der Grundlagen |
 | `helfer.py` | Bilder laden und anzeigen, ein eigenes Foto holen, damit das Notebook den Ablauf zeigt und nicht HTTP-Aufrufe |
