@@ -56,14 +56,20 @@ class Suche:
         self._vektoren = _einbetten(self.texte)
         print(f"✓ {len(self.texte)} Texte eingebettet.")
 
-    def hinzufuegen(self, text):
-        """Einen weiteren Text in die Suche aufnehmen. Ein Text, der schon drin ist, kommt nicht doppelt."""
-        if text in self.texte:
-            print(f"✓ Text ist schon drin, {len(self.texte)} Texte.")
+    def eigener_text(self, text):
+        """Euren Text in die Suche aufnehmen. Ein neuer eigener Text ersetzt den vorherigen, damit nach
+        einer Korrektur nicht beide gefunden werden."""
+        if not text.strip():
+            print("Bei TEXT steht noch nichts. Euren Text zwischen die Anführungszeichen schreiben und die "
+                  "Zelle ausführen.")
             return
+        if getattr(self, "_eigener", None) is not None:
+            self.texte.pop()
+            self._vektoren = self._vektoren[:-1]
         self.texte.append(text)
         self._vektoren = np.vstack([self._vektoren, _einbetten([text])])
-        print(f"✓ Text aufgenommen, jetzt {len(self.texte)} Texte.")
+        self._eigener = text
+        print(f"✓ Euer Text ist in der Suche, jetzt {len(self.texte)} Texte. Weiter mit der Zelle darunter.")
 
     def finden(self, frage):
         """Die ANZAHL ähnlichsten Texte, der ähnlichste zuerst."""

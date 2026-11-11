@@ -8,13 +8,15 @@ Vektoren, Distanzen oder Zahlen; die Rechnung steht in `helfer.py`.
 Eingeplant am ersten Tag im Block zu RAG, nach der Live-Suche in Java (Folie „Vektorsuche ohne Datenbank: eine Schleife“). 15 min zu
 zweit.
 
-- **Für alle:** Aufgabe 1 eine erste Frage („Wann gibt es Mittag?“) und eine eigene; Aufgabe 2
+- **Für alle:** Aufgabe 1 eine erste Frage („Wann gibt es Mittagessen?“) und eine eigene; Aufgabe 2
   dieselbe Frage ohne gemeinsames Wort („Um welche Zeit ist Lunch?“), dann eigene Formulierungen,
   freiwillig eine, bei der die Suche danebenliegt; Aufgabe 3 eine Frage, deren Antwort fehlt („Gibt
   es am Schluss ein Zertifikat?“): Das Modell antwortet „Nein, im Text wird nicht erwähnt …“, und
   das „Nein“ steht in keinem Text; Aufgabe 4 den Prompt so ändern, dass das Modell bei fehlender
   Antwort genau „Weiss ich nicht.“ sagt, geprüft mit sechs Fragen (drei beantwortbar, drei nicht)
-- **Bonus:** Aufgabe 5 einen eigenen Text aufnehmen und danach fragen
+- **Bonus:** Aufgabe 5 dem Chatbot mit einem eigenen Text beibringen, ob es ein Zertifikat gibt:
+  vorher „Weiss ich nicht.“, nachher antwortet er, was im Text steht, auch mit anderen Wörtern
+  gefragt; ein neuer eigener Text ersetzt den vorherigen (`Suche.eigener_text`)
 
 Gestartet wird mit *Run → Run All Cells*. Die erste Code-Zelle prüft, ob Ollama läuft und beide
 Modelle da sind, und bricht sonst mit einer Meldung ab (`ollama pull …`). Die Teilnehmer ändern nur

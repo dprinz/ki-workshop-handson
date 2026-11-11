@@ -45,7 +45,7 @@ Colab fragt beim ersten Ausführen nach, weil das Notebook nicht von Google stam
 *Trotzdem ausführen*.
 
 Eine GPU braucht es nicht, die kostenlose CPU-Laufzeit reicht. Sie ist aber deutlich langsamer
-als ein aktueller Laptop. Gemessen in Colab am 4. November 2026:
+als ein aktueller Laptop. Gemessen in Colab:
 
 | Notebook | längster Schritt in Colab | auf dem MacBook Pro M3 Pro |
 |---|---|---|

@@ -175,7 +175,7 @@ es, zehnmal 1d20 zu würfeln, ohne Tool.
 
 <details><summary>Auflösung</summary>
 
-Vier Listen von `qwen3:8b` aus einem Lauf vom 10. November 2026:
+Vier Listen von `qwen3:8b`:
 
 ```text
 17, 5, 12, 3, 19, 8, 14, 2, 16, 9
@@ -234,14 +234,14 @@ Probe probe(@ToolArg(description = "staerke, geschick oder klugheit") String att
 }
 ```
 
-Im Inspector, Lauf vom 10. November 2026:
+Im Inspector:
 
 ```text
 probe staerke  → {"attribut":"staerke","wurf":4,"bonus":2,"ergebnis":6,"gelungen":false}
 probe charisma → Tool Error: … Unbekanntes Attribut 'charisma'. Erlaubt sind staerke, geschick und klugheit.
 ```
 
-Im Spielleiter, zwei Abenteuer vom 10. November 2026:
+Im Spielleiter, zwei Abenteuer:
 
 ```text
 Ich mache eine Stärkeprobe und stemme das Burgtor auf.  → 🎲 probe({"attribut":"staerke"})
@@ -272,8 +272,7 @@ Server (`cache-tool-list=false` in `application.properties`). Sein Systemprompt 
 
 <details><summary>Auflösung</summary>
 
-Gemessen auf einem MacBook Pro mit M3 Pro, je 11 riskante und 3 harmlose Aktionen pro Durchgang,
-10. November 2026:
+Gemessen auf einem MacBook Pro mit M3 Pro, je 11 riskante und 3 harmlose Aktionen pro Durchgang:
 
 | | riskante Aktion gewürfelt | Zeit pro Zug |
 |---|---|---|
