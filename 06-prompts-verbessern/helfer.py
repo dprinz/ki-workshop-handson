@@ -54,7 +54,7 @@ AENDERUNGEN = [
     "Neu kann man im Kontoauszug nach Betrag filtern.",
     "Die README erklärt jetzt, wie man die Tests lokal startet.",
 ]
-COMMIT_FORMAT = re.compile(r"^(feat|fix|docs|refactor|test|chore|style|perf|build|ci)\([a-z0-9-]+\): \S.*$")
+COMMIT_FORMAT = re.compile(r"^(feat|fix|docs|refactor|test|chore|style|perf|build|ci)\([^()\s]+\): \S.*$")
 
 # Aufgabe 4: ein Ticket, aus dem ein Programm Titel, Komponente und Dringlichkeit lesen soll.
 TICKET = ("Seit dem Update gestern stürzt die App beim Login ab, sobald man Face ID nutzt. "
