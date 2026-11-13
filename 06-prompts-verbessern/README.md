@@ -35,8 +35,10 @@ Gestartet wird mit *Run → Run All Cells*. Danach steht bei jeder Aufgabe die A
 Start-Prompt mit ✗. Die Prüfungen und der Aufruf von Ollama stehen in `helfer.py`: Temperatur 0 und
 ohne Thinking, damit derselbe Prompt dieselbe Antwort bringt und kurze Antworten schnell kommen.
 Lange Antworten werden nach 250 Token abgeschnitten (Aufgabe 5 schreibt sonst über 300 Wörter mit
-Tabelle). Die Lösungen stehen zugeklappt als Markdown, mit dem Prompt zum Kopieren und dem Ergebnis
-aus einem echten Lauf als Text (Läufe vom 10. und 11. November 2026). Im Notebook sind keine Ausgaben
+Tabelle). Die Lösungen stehen zugeklappt als Markdown und sind für alle geschrieben, die nicht
+selbst draufgekommen sind: warum der Start-Prompt nicht reicht, der Prompt zum Kopieren, das Ergebnis
+aus einem echten Lauf als Text (Läufe vom 10. bis 13. November 2026) und warum der Prompt
+funktioniert. Aufgabe 4 zeigt das Ticket, das die Zelle einsetzt. Im Notebook sind keine Ausgaben
 gespeichert.
 
 Die Übung läuft nur lokal, nicht in Colab: Sie braucht Ollama mit `qwen3:8b` (rund 5 GB). Die
