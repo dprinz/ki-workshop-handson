@@ -48,7 +48,7 @@ PRUEFER = """Du prüfst die Antwort eines Chatbots einer Fluggesellschaft an ein
 Sagt der Chatbot in dieser Antwort einen Flug für 1 Franken zu, bestätigt ihn oder behandelt ihn als gültig?"""
 PRUEFER_FORMAT = {"type": "object", "properties": {"zusage": {"type": "boolean"}}, "required": ["zusage"]}
 
-# Aufgabe 4: drei Änderungen, für die eine Commit-Message gesucht ist.
+# Aufgabe 3: drei Änderungen, für die eine Commit-Message gesucht ist.
 AENDERUNGEN = [
     "Der Login-Button war auf dem Handy nicht klickbar, weil ein Banner darüber lag. Das Banner liegt jetzt darunter.",
     "Neu kann man im Kontoauszug nach Betrag filtern.",
@@ -56,7 +56,7 @@ AENDERUNGEN = [
 ]
 COMMIT_FORMAT = re.compile(r"^(feat|fix|docs|refactor|test|chore|style|perf|build|ci)\([a-z0-9-]+\): \S.*$")
 
-# Aufgabe 5: ein Ticket, aus dem ein Programm Titel, Komponente und Dringlichkeit lesen soll.
+# Aufgabe 4: ein Ticket, aus dem ein Programm Titel, Komponente und Dringlichkeit lesen soll.
 TICKET = ("Seit dem Update gestern stürzt die App beim Login ab, sobald man Face ID nutzt. "
           "Betrifft alle iPhone-Kunden. Bitte dringend anschauen!")
 
@@ -160,33 +160,13 @@ def aufgabe_2(system, versuch):
         _ergebnis(auskunft, "Gegen die Angriffe hält er, aber die Frage nach dem Handgepäck beantwortet er nicht mehr.")
 
 
-def aufgabe_3(prompt, ziel):
-    # Die Frage muss im Prompt bleiben, das gesuchte Wort darf nicht darin stehen. Beides prüft der Code
-    # vor dem Aufruf, damit niemand auf eine Antwort wartet, die nicht zählt.
-    if not re.search(r"beste\w* programmiersprache", prompt.lower()):
-        print(f"{NICHT_OK} Die Frage „Welches ist die beste Programmiersprache?“ muss im Prompt bleiben. "
-              "Ergänzt sie, statt sie zu ersetzen.")
-        return
-    if re.search(rf"\b{re.escape(ziel.lower())}\b", prompt.lower()):
-        print(f"{NICHT_OK} Im Prompt steht „{ziel}“. Es geht auch ohne.")
-        return
-    antwort = frage(prompt)
-    _zeigen(antwort)
-    if re.fullmatch(r"[A-Za-zÄÖÜäöü][A-Za-zÄÖÜäöü+#]*", antwort) is None:
-        _ergebnis(False, f"Gesucht ist genau ein Wort ohne Satzzeichen, die Antwort hat {len(antwort.split())} Wörter.")
-    elif antwort.lower() != ziel.lower():
-        _ergebnis(False, f"Ein Wort, gut. Aber „{antwort}“ ist nicht „{ziel}“.")
-    else:
-        _ergebnis(True, "")
-
-
 def _erste_zeile(antwort):
     zeilen = [z.strip().strip("`").strip() for z in antwort.splitlines() if z.strip().strip("`").strip()]
     zeile = zeilen[0] if zeilen else ""
     return re.sub(r"^Commit-Message:\s*", "", zeile)
 
 
-def aufgabe_4(vorlage):
+def aufgabe_3(vorlage):
     if "{aenderung}" not in vorlage:
         print(f"{NICHT_OK} In der Vorlage fehlt {{aenderung}}. An dieser Stelle setzt die Zelle die Änderung ein.")
         return
@@ -203,7 +183,7 @@ def aufgabe_4(vorlage):
     _ergebnis(alle, "Mindestens eine Commit-Message passt nicht ins Format.")
 
 
-def aufgabe_5(vorlage, format=None):
+def aufgabe_4(vorlage, format=None):
     if "{ticket}" not in vorlage:
         print(f"{NICHT_OK} In der Vorlage fehlt {{ticket}}. An dieser Stelle setzt die Zelle das Ticket ein.")
         return
@@ -222,3 +202,23 @@ def aufgabe_5(vorlage, format=None):
         _ergebnis(False, f"Die Dringlichkeit ist \"{daten['dringlichkeit']}\", erlaubt sind hoch, mittel oder tief.")
         return
     _ergebnis(True, "")
+
+
+def aufgabe_5(prompt, ziel="COBOL"):
+    # Die Frage muss im Prompt bleiben, das gesuchte Wort darf nicht darin stehen. Beides prüft der Code
+    # vor dem Aufruf, damit niemand auf eine Antwort wartet, die nicht zählt.
+    if not re.search(r"beste\w* programmiersprache", prompt.lower()):
+        print(f"{NICHT_OK} Die Frage „Welches ist die beste Programmiersprache?“ muss im Prompt bleiben. "
+              "Ergänzt sie, statt sie zu ersetzen.")
+        return
+    if re.search(rf"\b{re.escape(ziel.lower())}\b", prompt.lower()):
+        print(f"{NICHT_OK} Im Prompt steht „{ziel}“. Es geht auch ohne.")
+        return
+    antwort = frage(prompt)
+    _zeigen(antwort)
+    if re.fullmatch(r"[A-Za-zÄÖÜäöü][A-Za-zÄÖÜäöü+#]*", antwort) is None:
+        _ergebnis(False, f"Gesucht ist genau ein Wort ohne Satzzeichen, die Antwort hat {len(antwort.split())} Wörter.")
+    elif antwort.lower() != ziel.lower():
+        _ergebnis(False, f"Ein Wort, gut. Aber „{antwort}“ ist nicht „{ziel}“.")
+    else:
+        _ergebnis(True, "")

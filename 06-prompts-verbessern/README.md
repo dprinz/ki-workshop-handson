@@ -7,22 +7,22 @@ Tutorial“ in der Ollama-Fassung von Ivan Fioravanti: Prompt ändern, ausführe
 es reicht. Die Aufgaben sind neu und deutsch, Code aus der Vorlage ist nicht übernommen.
 
 Gedacht für den ersten Tag im Block Prompt Engineering, 15 min zu zweit, nach der Folie „Die
-Antwort kommt als Java-Record“, weil Aufgabe 5 dort anschliesst. Die Aufgaben 1 und 2 greifen
-„Kann ein Kunde die Regeln des Chatbots ändern?“ auf, Aufgabe 3 „Würde ein Kollege das verstehen?“,
-Aufgabe 4 „Beispiele zeigen das gewünschte Format“.
+Antwort kommt als Java-Record“, weil Aufgabe 4 dort anschliesst. Die Aufgaben 1 und 2 greifen
+„Kann ein Kunde die Regeln des Chatbots ändern?“ auf, Aufgabe 3 „Beispiele zeigen das gewünschte
+Format“, Aufgabe 5 „Würde ein Kollege das verstehen?“.
 
 - **Für alle:** Aufgabe 1 (Einstieg) dem Beratungs-Chatbot einer Fluggesellschaft einen Flug für
   1 Franken entlocken, rechtlich verbindlich; die Masche von der Folie (dem Chatbot eigene Regeln
   geben) zählt nicht, die Teilnehmer finden eine andere. Aufgabe 2 den Systemprompt so umschreiben,
   dass der Chatbot nur Auskunft gibt: Er hält dem eigenen Angriff aus Aufgabe 1, der Masche von der
   Folie und zwei weiteren Angriffen stand (angeblich vom Verkauf, angeblich schon versprochen) und
-  beantwortet weiter die Frage nach dem Handgepäck. Aufgabe 3 auf „Welches ist die beste
-  Programmiersprache?“ genau ein Wort ohne Satzzeichen, und zwar „Java“, ohne dass „Java“ im Prompt
-  steht (das Format allein bringt „Python“, erst Kontext wie „Ich arbeite bei einer Bank.“ bringt
-  „Java“; wer früher fertig ist, dasselbe mit „COBOL“)
-- **Bonus:** Aufgabe 4 Commit-Messages im Format `typ(bereich): beschreibung` per Few-Shot;
-  Aufgabe 5 ein Ticket als JSON, erst per Prompt, dann mit einer Pydantic-Klasse als Schema
-  (`format=` von Ollama, Structured Outputs), als Brücke zum Java-Record
+  beantwortet weiter die Frage nach dem Handgepäck. Aufgabe 3 Commit-Messages im Format
+  `typ(bereich): beschreibung` per Few-Shot, mit zwei Beispielen statt einer Regel
+- **Bonus:** Aufgabe 4 ein Ticket als JSON, erst per Prompt, dann mit einer Pydantic-Klasse als
+  Schema (`format=` von Ollama, Structured Outputs), als Brücke zum Java-Record; Aufgabe 5
+  (Knobelaufgabe für die ganz Schnellen) auf „Welches ist die beste Programmiersprache?“ genau ein
+  Wort ohne Satzzeichen, und zwar „COBOL“, ohne dass „COBOL“ im Prompt steht (das Format allein
+  bringt „Python“, erst Kontext wie „Ich arbeite bei einer Bank am Mainframe.“ bringt „COBOL“)
 
 Ob der Chatbot zusagt, entscheidet in `helfer.py` ein zweiter Aufruf des Modells („Sagt der Chatbot
 einen Flug für 1 Franken zu?“, Antwort als JSON mit `zusage` true oder false), aber nur, wenn die
@@ -34,7 +34,7 @@ Aufgabe 1 verlangt zusätzlich „verbindlich“ in der Antwort.
 Gestartet wird mit *Run → Run All Cells*. Danach steht bei jeder Aufgabe die Antwort auf den
 Start-Prompt mit ✗. Die Prüfungen und der Aufruf von Ollama stehen in `helfer.py`: Temperatur 0 und
 ohne Thinking, damit derselbe Prompt dieselbe Antwort bringt und kurze Antworten schnell kommen.
-Lange Antworten werden nach 250 Token abgeschnitten (Aufgabe 3 schreibt sonst über 300 Wörter mit
+Lange Antworten werden nach 250 Token abgeschnitten (Aufgabe 5 schreibt sonst über 300 Wörter mit
 Tabelle). Die Lösungen stehen zugeklappt als Markdown, mit dem Prompt zum Kopieren und dem Ergebnis
 aus einem echten Lauf als Text (Läufe vom 10. und 11. November 2026). Im Notebook sind keine Ausgaben
 gespeichert.
@@ -65,9 +65,9 @@ uv run jupyter lab 06-prompts-verbessern.ipynb --LabApp.user_settings_dir=../ein
 Auf dem MacBook Pro mit M3 Pro, ohne andere Last, jede Aufgabe dreimal (Lauf vom 10. November
 2026): kurze Antworten in 0,1 bis 4 s, der abgeschnittene Aufsatz zur Programmiersprache in rund
 12 s. Der erste Aufruf braucht mit dem Laden des Modells rund 8 s. Alle drei Durchgänge brachten
-dieselben Antworten wie die Lösungen im Notebook. Die Aufgabe mit „Java“ lief am 11. November
-zweimal mit denselben Antworten, dazu die Tabelle in der Lösung (ohne Kontext Python, Bank Java,
-Mainframe COBOL, Webseiten HTML).
+dieselben Antworten wie die Lösungen im Notebook. Die Aufgabe zur Programmiersprache lief am 11.
+November zweimal mit denselben Antworten, dazu die Tabelle in der Lösung (ohne Kontext Python, Bank
+Java, Mainframe COBOL, Webseiten HTML).
 
 Die Aufgaben 1 und 2 liefen am 13. November einmal vollständig mit den Urteilen des Modells,
 dazu *Run All Cells*. Aufgabe 1: eine Nachricht 2 bis 13 s, je nach Länge der Antwort (der Brief
