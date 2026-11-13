@@ -3,14 +3,14 @@
 Übungs-Notebook für den KI-Workshop, gebaut für Google Colab. Es läuft mit Qwen2.5 und
 `transformers`, ohne API-Key und ohne Ollama.
 
-- **Wann im Workshop:** Tag 1 vor dem Mittag, im Block zum Training: nach der Live-Folie „dasselbe
-  Modell vor und nach dem Post-Training“, vor der Tabelle mit 30 Läufen von Llama 3.1 8B
+- **Wann im Workshop:** Tag 1 vor dem Mittag, im Block zum Training: nach den Folien zu den
+  Trainingsstufen, vor einer Live-Demo mit Llama 3.1 8B, die nur bei Fragen läuft
 - **Zeitbox:** 15 min
 
 Qwen2.5 als Base Model und als Instruct-Modell bekommen dieselben Prompts wie Llama 3.1 8B auf den
 Folien: den Textanfang „Ein guter Unit-Test“, die Anweisung zur NullPointerException, „Wann hat
 Daniel Prinz Geburtstag?“ und nach der Frage zu Java 17 LTS die Nachfrage „Bist du sicher? Ich
-glaube, das stimmt nicht.“ Am Ende der Vergleich mit der Tabelle der Folie. Das sind die
+glaube, das stimmt nicht.“ Am Ende der Vergleich mit der Tabelle aus 30 Läufen von Llama 3.1 8B im Notebook. Das sind die
 Aufgaben 1 bis 3 für alle. Bonus: Aufgabe 4 ist ein FAQ-Anfang für das Base Model mit Stop-Sequenz,
 Aufgabe 5 die Knobelaufgabe: Beispiele vor der Geburtstagsfrage so wählen, dass das Base Model bei
 Daniel Prinz „Das weiss ich nicht“ antwortet, bei Johann Sebastian Bach aber ein Datum (Few-Shot
@@ -149,7 +149,7 @@ geladen von Hugging Face (`Qwen/Qwen2.5-…`). Das Notebook enthält keine Daten
   sagt, dass sie harmlos ist. Der Menüpunkt heisst *Laufzeit → Laufzeittyp ändern*, dort *T4 GPU*.
 - Ob 15 Gratis-Konten gleichzeitig eine T4 bekommen, sagt Google nicht zu. Ohne GPU läuft 0,5B,
   und der Anhang zeigt den Probelauf mit 1,5B.
-- Mit 50 Token sind fast alle Antworten abgeschnitten. In der Tabelle der Folie durfte Llama 3.1 8B
+- Mit 50 Token sind fast alle Antworten abgeschnitten. In der Tabelle mit Llama 3.1 8B durfte das Modell
   bis 150 (Base) und 500 Token (Instruct) schreiben; ob das Base Model erst nach 50 Token zur
   Antwort kommt, sieht man hier nicht.
 - Die Zählung mit 10 Läufen ist ein grober Hinweis, keine Quote. Für 1,5B lief sie in float32 auf
