@@ -22,7 +22,7 @@ stimmen. Tipps und Lösungen liegen zugeklappt direkt nach der Aufgabe.
 | 03 | 1 | Auswendig gelernt | Ein Netz lernt 1'000 MNIST-Ziffern auswendig, und was dagegen hilft | [öffnen](https://colab.research.google.com/github/dprinz/ki-workshop-handson/blob/main/03-auswendig-gelernt/03-auswendig-gelernt.ipynb) |
 | 04 | 1 | Tokenizer | Wie Qwen2.5 und GPT-2 Text in Token zerlegen | [öffnen](https://colab.research.google.com/github/dprinz/ki-workshop-handson/blob/main/04-tokenizer/04-tokenizer.ipynb) |
 | 05 | 1 | Base gegen Instruct | Dasselbe Sprachmodell vor und nach dem Post-Training | [öffnen](https://colab.research.google.com/github/dprinz/ki-workshop-handson/blob/main/05-base-gegen-instruct/05-base-gegen-instruct.ipynb) |
-| 06 | 1 | Prompts verbessern | Den Prompt ändern, bis die Prüfung ✓ zeigt: nur Emojis, ein Wort, Daten trennen | lokal mit Ollama |
+| 06 | 1 | Prompts verbessern | Den Prompt ändern, bis die Prüfung ✓ zeigt: einem Chatbot einen Flug für einen Franken entlocken, ihn per Systemprompt absichern, ein Wort | lokal mit Ollama |
 | 07 | 1 | Fragen an eigene Texte | Ein kleiner Chatbot: Eine Suche findet Texte zum Workshop, ein Sprachmodell antwortet damit; die Suche nach einer Übungsnummer reparieren | lokal mit Ollama |
 | 08 | 2 | Würfeln über MCP | Ein MCP-Tool in Java schreiben, im MCP Inspector ausführen, ein Spielleiter würfelt damit | lokal mit Ollama und Java, [Anleitung](08-wuerfeln-ueber-mcp/README.md) |
 | 09 | 2 | Mutanten fangen | Fangen die Tests einer Schaltjahr-Funktion jeden eingebauten Fehler? | [öffnen](https://colab.research.google.com/github/dprinz/ki-workshop-handson/blob/main/09-mutanten-fangen/09-mutanten-fangen.ipynb) |
