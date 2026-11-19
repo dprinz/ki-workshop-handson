@@ -6,8 +6,8 @@ Prüfung die Antwort und ✓ oder ✗. Das Muster stammt aus Anthropics „Promp
 Tutorial“ in der Ollama-Fassung von Ivan Fioravanti: Prompt ändern, ausführen, die Prüfung sagt, ob
 es reicht. Die Aufgaben sind neu und deutsch, Code aus der Vorlage ist nicht übernommen.
 
-Gedacht für den ersten Tag im Block Prompt Engineering, 15 min zu zweit, nach der Folie „Die
-Antwort kommt als Java-Record“, weil Aufgabe 4 dort anschliesst. Die Aufgaben 1 und 2 greifen
+Gedacht für den ersten Tag im Block Prompt Engineering, 15 min zu zweit, nach der Folie „Wie
+wird aus der Bitte eine Garantie?“, weil Aufgabe 4 dort anschliesst. Die Aufgaben 1 und 2 greifen
 „Kann ein Kunde die Regeln des Chatbots ändern?“ auf, Aufgabe 3 „Beispiele zeigen das gewünschte
 Format“, Aufgabe 5 „Würde ein Kollege das verstehen?“.
 
