@@ -74,7 +74,7 @@ class Suche:
     def __init__(self, texte):
         self.texte = list(texte)
         self._vektoren = _einbetten(self.texte)
-        print(f"✓ {len(self.texte)} Texte eingebettet.")
+        print(f"✓ {len(self.texte)} Texte eingebettet, jeder als Liste von {self._vektoren.shape[1]} Zahlen.")
 
     def werte(self, frage, punkte=None, frage_vektor=None):
         """Pro Text die Ähnlichkeit zur Frage, oder mit `punkte` den Wert, den diese Funktion daraus macht."""
@@ -105,23 +105,11 @@ def texte_zeigen(texte):
         print(textwrap.fill(text, BREITE, initial_indent=f"{nummer_:2}. ", subsequent_indent="    "))
 
 
-def _zahlen(vektor):
-    return "   " + " ".join(f"{z:+.3f}" for z in vektor[:8]) + "  …"
-
-
-def embedding_zeigen(frage, suche):
-    """Die ersten Zahlen der Embeddings von Frage und ähnlichstem Text, dazu die Ähnlichkeit der Frage zu
-    den Texten, die ihr am nächsten und am fernsten sind."""
-    frage_vektor = _fragen_einbetten([frage])[0]
-    werte = suche._vektoren @ frage_vektor
+def aehnlichkeit_zeigen(frage, suche):
+    """Die Ähnlichkeit der Frage zu den Texten, die ihr am nächsten und am fernsten sind."""
+    werte = suche.werte(frage)
     reihenfolge = np.argsort(-werte, kind="stable")
-    erster = reihenfolge[0]
-    print(f"Die Frage „{frage}“ als Embedding, {len(frage_vektor)} Zahlen:")
-    print(_zahlen(frage_vektor))
-    print(f"Der Text „{_titel(suche.texte[erster])}“ als Embedding, ebenfalls {len(frage_vektor)} Zahlen:")
-    print(_zahlen(suche._vektoren[erster]))
-    print()
-    print(f"Ähnlichkeit der Frage zu den {len(suche.texte)} Texten, die höchsten und die tiefsten:")
+    print(f"Ähnlichkeit der Frage „{frage}“ zu den {len(suche.texte)} Texten, die höchsten und die tiefsten:")
     for i in list(reihenfolge[:4]):
         print(f"   {werte[i]:.2f}  {_kurz(suche.texte[i])}")
     print("   …")
@@ -160,7 +148,7 @@ def fragen(frage, prompt, suche, punkte=None):
     if not _prompt_ok(prompt):
         return
     gefunden = suche.finden(frage, punkte)
-    zahl = "euren Punkten" if punkte else "Ähnlichkeit zur Frage"
+    zahl = "Punkten (Ähnlichkeit plus Bonus)" if punkte else "Ähnlichkeit zur Frage"
     print(f"🔎 Gefundene Texte mit {zahl}, der höchste Wert zuerst:")
     for nummer_, (wert, text) in enumerate(gefunden, 1):
         print(textwrap.fill(text, BREITE, initial_indent=f"   {nummer_}. {wert:.2f}  ",
@@ -169,26 +157,40 @@ def fragen(frage, prompt, suche, punkte=None):
     _zeigen("💬 Antwort:", antwort_holen(prompt, frage, [text for _, text in gefunden]))
 
 
-# Fragen für die Prüfung in Aufgabe 3: jede Übung mit vier Formulierungen, zusammen 40 Fragen.
+# Fragen für die Prüfung in Aufgabe 4: zu jeder Übung, die einen Text hat, vier Formulierungen.
 NUMMERN_VORLAGEN = ["Was macht man in Übung {n}?", "Worum geht es in Übung {n}?",
                     "Was brauche ich für Übung {n}?", "Läuft Übung {n} in Colab?"]
-NUMMERN_FRAGEN = [(v.format(n=n), n) for v in NUMMERN_VORLAGEN for n in range(1, 11)]
-_nummern_vektoren = None
+_nummern_cache = {}
+
+
+def uebungsnummern(texte):
+    """Die Nummern der Übungen, zu denen es einen Text gibt: alle Texte, die mit „Übung <Nummer> “ beginnen."""
+    treffer = (re.match(r"Übung (\d+) ", text) for text in texte)
+    return sorted({int(t.group(1)) for t in treffer if t})
+
+
+def nummern_fragen(texte):
+    """Die Fragen der Prüfung als (Frage, Nummer), abgeleitet aus den vorhandenen Übungstexten."""
+    return [(v.format(n=n), n) for v in NUMMERN_VORLAGEN for n in uebungsnummern(texte)]
 
 
 def nummern_pruefen(punkte, suche):
-    """Stellt die 40 Fragen zu den Übungen und zeigt, bei welchen die richtige Übung nicht auf Platz 1 steht."""
-    global _nummern_vektoren
-    if _nummern_vektoren is None:
-        _nummern_vektoren = _fragen_einbetten([f for f, _ in NUMMERN_FRAGEN])
+    """Stellt zu jeder Übung vier Fragen und zeigt, bei welchen die richtige Übung nicht auf Platz 1 steht."""
+    fragen_ = nummern_fragen(suche.texte)
+    if not fragen_:
+        print("✗ In den Texten steht keine Übung („Übung <Nummer> …“). Stimmt texte.py?")
+        return
+    schluessel = tuple(f for f, _ in fragen_)
+    if schluessel not in _nummern_cache:
+        _nummern_cache[schluessel] = _fragen_einbetten(list(schluessel))
     falsch = []
-    for (frage, n), frage_vektor in zip(NUMMERN_FRAGEN, _nummern_vektoren):
+    for (frage, n), frage_vektor in zip(fragen_, _nummern_cache[schluessel]):
         werte = suche.werte(frage, punkte, frage_vektor)
         reihenfolge = list(np.argsort(-werte, kind="stable"))
         platz = next(k for k, i in enumerate(reihenfolge, 1) if suche.texte[i].startswith(f"Übung {n} "))
         if platz > 1:
             falsch.append((frage, n, platz, suche.texte[reihenfolge[0]]))
-    alle = len(NUMMERN_FRAGEN)
+    alle = len(fragen_)
     if not falsch:
         print(f"✓ Alle {alle} Fragen: Die richtige Übung steht auf Platz 1.")
         return
@@ -199,7 +201,7 @@ def nummern_pruefen(punkte, suche):
         print(f"  … und {len(falsch) - 10} weitere")
 
 
-# Fragen für die Prüfung in Aufgabe 5: was in der Antwort stehen muss, oder None, wenn die Antwort
+# Fragen für die Prüfung in Aufgabe 3: was in der Antwort stehen muss, oder None, wenn die Antwort
 # in keinem Text steht und das Modell „Weiss ich nicht.“ sagen soll.
 PRUEFFRAGEN = [
     ("Wann gibt es am ersten Tag Mittag?", "12:30"),

@@ -234,7 +234,7 @@ def hole_foto(quelle, ordner=EIGENE):
     ziel.mkdir(exist_ok=True)
     if quelle is None:
         print('Noch kein Foto eingetragen. In der Zeile FOTO = None das None ersetzen, etwa durch '
-              'FOTO = "hochladen", dann die Zelle nochmals ausführen (Shift+Enter).')
+              'FOTO = "beispiel/kohlmeise.jpg", dann die Zelle nochmals ausführen (Shift+Enter).')
         return None
     quelle = str(quelle).strip()
     if quelle.startswith(("http://", "https://")):

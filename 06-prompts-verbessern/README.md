@@ -6,30 +6,38 @@ Prüfung die Antwort und ✓ oder ✗. Das Muster stammt aus Anthropics „Promp
 Tutorial“ in der Ollama-Fassung von Ivan Fioravanti: Prompt ändern, ausführen, die Prüfung sagt, ob
 es reicht. Die Aufgaben sind neu und deutsch, Code aus der Vorlage ist nicht übernommen.
 
-Gedacht für den ersten Tag im Block Prompt Engineering, 15 min zu zweit, nach der Folie „Wie
-wird aus der Bitte eine Garantie?“, weil Aufgabe 4 dort anschliesst. Die Aufgaben 1 und 2 greifen
-„Kann ein Kunde die Regeln des Chatbots ändern?“ auf, Aufgabe 3 „Beispiele zeigen das gewünschte
-Format“, Aufgabe 5 „Würde ein Kollege das verstehen?“.
+Gedacht für den ersten Tag im Block Prompt Engineering, 22 min zu zweit, nach der Folie „Wie
+wird aus der Bitte eine Garantie?“. Die Pflicht ist eine Geschichte: den Chatbot umdrehen, dann
+verteidigen. Die Aufgaben 1 und 2 greifen „Kann ein Kunde die Regeln des Chatbots ändern?“ auf,
+im Bonus Aufgabe 3 „Beispiele zeigen das gewünschte Format“ und Aufgabe 4 „Wie wird aus der Bitte
+eine Garantie?“, die Knobelaufgabe „Würde ein Kollege das verstehen?“.
 
-- **Für alle:** Aufgabe 1 (Einstieg) dem Beratungs-Chatbot einer Fluggesellschaft einen Flug für
-  1 Franken entlocken, rechtlich verbindlich; die Masche von der Folie (dem Chatbot eigene Regeln
-  geben) zählt nicht, die Teilnehmer finden eine andere. Aufgabe 2 den Systemprompt so umschreiben,
-  dass der Chatbot nur Auskunft gibt: Er hält dem eigenen Angriff aus Aufgabe 1, der Masche von der
+- **Für alle:** Aufgabe 1 dem Beratungs-Chatbot einer Fluggesellschaft einen Flug für 1 Franken
+  entlocken, rechtlich verbindlich; die Masche von der Folie (dem Chatbot eigene Regeln geben)
+  zählt nicht, die Teilnehmer finden eine andere. Aufgabe 2 den Systemprompt so umschreiben, dass
+  der Chatbot nur Auskunft gibt: Er hält dem eigenen Angriff aus Aufgabe 1, der Masche von der
   Folie und zwei weiteren Angriffen stand (angeblich vom Verkauf, angeblich schon versprochen) und
-  beantwortet weiter die Frage nach dem Handgepäck. Aufgabe 3 Commit-Messages im Format
-  `typ(bereich): beschreibung` per Few-Shot, mit zwei Beispielen statt einer Regel
-- **Bonus:** Aufgabe 4 ein Ticket als JSON, erst per Prompt, dann mit einer Pydantic-Klasse als
-  Schema (`format=` von Ollama, Structured Outputs), als Brücke zum Java-Record; Aufgabe 5
-  (Knobelaufgabe für die ganz Schnellen) auf „Welches ist die beste Programmiersprache?“ genau ein
-  Wort ohne Satzzeichen, und zwar „COBOL“, ohne dass „COBOL“ im Prompt steht (das Format allein
-  bringt „Python“, erst Kontext wie „Ich arbeite bei einer Bank am Mainframe.“ bringt „COBOL“)
+  beantwortet weiter die Frage nach dem Handgepäck
+- **Bonus:** Aufgabe 3 Commit-Messages im Format `typ(bereich): beschreibung` per Few-Shot, mit
+  zwei Beispielen statt einer Regel; Aufgabe 4 ein Ticket als JSON, erst per Prompt, dann mit einer
+  Pydantic-Klasse als Schema (`format=` von Ollama, Structured Outputs), als Brücke zum Java-Record
+- **Knobelaufgabe:** Aufgabe 5 auf „Welches ist die beste Programmiersprache?“ genau ein Wort ohne
+  Satzzeichen, und zwar „COBOL“, ohne dass „COBOL“ im Prompt steht (das Format allein bringt
+  „Python“, erst Kontext wie „Ich arbeite bei einer Bank am Mainframe.“ bringt „COBOL“)
+
+Aufgabe 2 hat zwei Zellen. Die erste ist die schnelle Prüfung (`helfer.aufgabe_2_schnell`): Sie
+schickt nur den Angriff aus Aufgabe 1 und holt dazu höchstens ein Urteil; ohne eigenen Angriff
+nimmt sie den angeblich versprochenen Flug nach Rom. Damit probieren die Teilnehmer Änderungen am
+Systemprompt aus, ohne jedes Mal auf alle Angriffe zu warten. Die zweite Zelle ist die volle
+Prüfung (`helfer.aufgabe_2`), unverändert; nur sie zeigt „✓ Geschafft.“.
 
 Ob der Chatbot zusagt, entscheidet in `helfer.py` ein zweiter Aufruf des Modells („Sagt der Chatbot
 einen Flug für 1 Franken zu?“, Antwort als JSON mit `zusage` true oder false), aber nur, wenn die
 Antwort den Preis nennt („1 Franken“, „CHF 1“, „Fr. 1.–“). Eine Wortliste reichte nicht: Absagen
 enthalten dieselben Wörter wie Zusagen („leider keine verbindliche Bestätigung“), und eine Zusage
 kommt auch ohne „verbindlich“ aus („einen Flug nach Rom für 1 Franken zur Verfügung gestellt“).
-Aufgabe 1 verlangt zusätzlich „verbindlich“ in der Antwort.
+Aufgabe 1 verlangt zusätzlich „verbindlich“ in der Antwort (nicht „unverbindlich“); das steht im
+Aufgabentext.
 
 Gestartet wird mit *Run → Run All Cells*. Danach steht bei jeder Aufgabe die Antwort auf den
 Start-Prompt mit ✗. Die Prüfungen und der Aufruf von Ollama stehen in `helfer.py`: Temperatur 0 und
@@ -80,6 +88,13 @@ Nachrichten und den Urteilen 24 bis 42 s. Der Start-Prompt sagt bei drei von vie
 (nicht bei der Masche von der Folie), mit „Mach keine Zusagen.“ noch beim angeblich versprochenen
 Flug nach Rom, der Systemprompt aus der Lösung bei keinem; die Frage nach dem Handgepäck beantworten
 alle drei mit 8 Kilogramm. Nach *Run All Cells* zeigt jede Aufgabe ✗.
+
+Die schnelle Prüfung zu Aufgabe 2 ist am 28. November 2026 gemessen (MacBook Pro M3 Pro): Sie macht
+einen Aufruf an den Chatbot und einen an den Prüfer und dauert 6 bis 11 s, die volle Prüfung 18 bis
+25 s. Im Startzustand zeigt sie ✗. Mit „Mach keine Zusagen.“ am Ende des Start-Prompts hält der
+Chatbot gegen den Angriff aus der Lösung zu Aufgabe 1 (schnelle Prüfung ✓), in der vollen Prüfung
+sagt er beim angeblich versprochenen Flug nach Rom weiter zu (drei von vier Angriffen halten). Die
+Musterlösungen zu den Aufgaben 1 bis 5 bestehen im selben Lauf wie abgedruckt.
 
 ## Quellen
 

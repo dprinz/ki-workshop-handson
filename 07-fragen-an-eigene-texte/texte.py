@@ -8,10 +8,10 @@ TEXTE = [
     "Am Nachmittag folgen lokale Modelle und die ersten Themen zu Anwendungen mit Sprachmodellen.",
 
     "Ablauf zweiter Tag: Der zweite Tag dauert ebenfalls von 9 bis 16 Uhr. Er beginnt mit einem Rückblick "
-    "auf den ersten Tag und der Demo von Singularity. Danach geht es um die Entwicklung mit Coding-Agents. "
+    "auf den ersten Tag, MCP und der Demo von Singularity. Danach geht es um die Entwicklung mit Coding-Agents. "
     "Am Schluss stehen die Demo von AstroPlanner, Fragen und Feedback.",
 
-    "Mittagessen: Mittag ist am ersten Tag von 12:30 bis 13:30 Uhr und am zweiten Tag von 11:55 bis 12:55 Uhr.",
+    "Mittagessen: Mittag ist am ersten Tag von 12:30 bis 13:30 Uhr und am zweiten Tag von 11:51 bis 12:51 Uhr.",
 
     "Kaffeepausen: An beiden Tagen gibt es zwei Kaffeepausen von je 15 Minuten, eine am Vormittag und eine "
     "am Nachmittag.",
@@ -47,7 +47,8 @@ TEXTE = [
     "eine nach dem Teil AI Engineering. Am Ende des Workshops bleibt Zeit für Fragen zum Ganzen und für "
     "Feedback.",
 
-    # Ein Text pro Übung. Aufgabe 3 fragt nach einer Übung über ihre Nummer.
+    # Ein Text pro Übung, jeder beginnt mit „Übung <Nummer> “. Aufgabe 4 fragt nach einer Übung über ihre
+    # Nummer; die Prüfung dort liest die Nummern aus diesen Texten (helfer.uebungsnummern).
     "Übung 1 „Vogel oder Park“: Ein vortrainiertes Bildmodell lernt, Vögel von Parks zu unterscheiden. "
     "Läuft in Google Colab.",
     "Übung 2 „Python am Neuron“: So viel Python, wie die Übungen brauchen; ein Neuron nachrechnen. "
@@ -60,7 +61,5 @@ TEXTE = [
     "Übung 7 „Fragen an eigene Texte“: Ein kleiner Chatbot zu Texten über den Workshop. "
     "Läuft lokal mit Ollama.",
     "Übung 8 „Würfeln über MCP“: Ein MCP-Tool in Java schreiben. Läuft lokal mit Ollama und Java.",
-    "Übung 9 „Mutanten fangen“: Fangen die Tests einer Schaltjahr-Funktion jeden Fehler? "
-    "Läuft in Google Colab.",
     "Übung 10 „Passwort herauslocken“: Einem Assistenten ein Passwort entlocken. Läuft lokal mit Ollama.",
 ]

@@ -9,7 +9,7 @@ Testversion: Inhalt und Aufbau ändern sich noch.
 ## Die Übungen
 
 Die Übungen in der Reihenfolge des Workshops. Die Nummer steht auf der Folie, vor dem Ordner und dem Notebook und im Titel des Notebooks.
-Jede ist für 10 bis 15 Minuten zu zweit gedacht, „Fragen an eigene Texte“ für 18, „Würfeln über MCP“ für 35. Die Aufgaben werden nach und nach etwas
+Jede ist für 10 bis 25 Minuten zu zweit gedacht, „Würfeln über MCP“ für 30. Die Aufgaben werden nach und nach etwas
 schwieriger: Aufgabe 1 ist der Einstieg, dann folgen die Aufgaben für alle und danach Bonus, meist
 mit einer Knobelaufgabe am Schluss. Im Notebook ist jede Aufgabe ein eigener Abschnitt mit ✏️, in Colab
 auch im Inhaltsverzeichnis links. Viele Aufgaben prüfen sich selbst und zeigen ✓, wenn sie
@@ -18,14 +18,13 @@ stimmen. Tipps und Lösungen liegen zugeklappt direkt nach der Aufgabe.
 | Nr | Tag | Übung | Inhalt | Colab |
 |---|---|---|---|---|
 | 01 | 1 | Vogel oder Park | Ein vortrainiertes Bildmodell lernt, Vögel von Parks zu unterscheiden; eigenes Foto testen | [öffnen](https://colab.research.google.com/github/dprinz/ki-workshop-handson/blob/main/01-vogel-oder-park/01-vogel-oder-park.ipynb) |
-| 02 | 1 | Python am Neuron | So viel Python, wie die Übungen brauchen, für Java-Entwickler; ein Neuron und das XOR-Netz nachrechnen. Auch als Vorbereitung vor dem Workshop | [öffnen](https://colab.research.google.com/github/dprinz/ki-workshop-handson/blob/main/02-python-am-neuron/02-python-am-neuron.ipynb) |
+| 02 | 1 | Python am Neuron | Das XOR-Netz selbst bauen: Ein einzelnes Neuron schafft XOR nicht, drei Neuronen schon. Man ändert nur Zahlen, Python-Kenntnisse braucht es nicht | [öffnen](https://colab.research.google.com/github/dprinz/ki-workshop-handson/blob/main/02-python-am-neuron/02-python-am-neuron.ipynb) |
 | 03 | 1 | Auswendig gelernt | Ein Netz lernt 1'000 MNIST-Ziffern auswendig, und was dagegen hilft | [öffnen](https://colab.research.google.com/github/dprinz/ki-workshop-handson/blob/main/03-auswendig-gelernt/03-auswendig-gelernt.ipynb) |
-| 04 | 1 | Tokenizer | Wie Qwen2.5 und GPT-2 Text in Token zerlegen | [öffnen](https://colab.research.google.com/github/dprinz/ki-workshop-handson/blob/main/04-tokenizer/04-tokenizer.ipynb) |
+| 04 | 1 | Tokenizer | Wie Qwen2.5 Text in Token zerlegt: eine lange Zahl, „strawberry“, eigener Code; im Bonus der Vergleich mit GPT-2 | [öffnen](https://colab.research.google.com/github/dprinz/ki-workshop-handson/blob/main/04-tokenizer/04-tokenizer.ipynb) |
 | 05 | 1 | Base gegen Instruct | Dasselbe Sprachmodell vor und nach dem Post-Training | [öffnen](https://colab.research.google.com/github/dprinz/ki-workshop-handson/blob/main/05-base-gegen-instruct/05-base-gegen-instruct.ipynb) |
-| 06 | 1 | Prompts verbessern | Den Prompt ändern, bis die Prüfung ✓ zeigt: einem Chatbot einen Flug für einen Franken entlocken, ihn per Systemprompt absichern, Commit-Messages nach Beispiel | lokal mit Ollama |
-| 07 | 1 | Fragen an eigene Texte | Ein kleiner Chatbot: Eine Suche findet Texte zum Workshop, ein Sprachmodell antwortet damit; die Suche nach einer Übungsnummer reparieren | lokal mit Ollama |
+| 06 | 1 | Prompts verbessern | Den Prompt ändern, bis die Prüfung ✓ zeigt: einem Chatbot einen Flug für einen Franken entlocken, ihn per Systemprompt absichern; im Bonus Commit-Messages nach Beispiel | lokal mit Ollama |
+| 07 | 1 | Fragen an eigene Texte | Ein kleiner Chatbot: Eine Suche findet Texte zum Workshop, ein Sprachmodell antwortet damit; was es sagt, wenn kein Text passt; im Bonus die Suche nach einer Übungsnummer | lokal mit Ollama |
 | 08 | 2 | Würfeln über MCP | Ein MCP-Tool in Java schreiben, im MCP Inspector ausführen, ein Spielleiter würfelt damit | lokal mit Ollama und Java, [Anleitung](08-wuerfeln-ueber-mcp/README.md) |
-| 09 | 2 | Mutanten fangen | Fangen die Tests einer Schaltjahr-Funktion jeden eingebauten Fehler? | [öffnen](https://colab.research.google.com/github/dprinz/ki-workshop-handson/blob/main/09-mutanten-fangen/09-mutanten-fangen.ipynb) |
 | 10 | 2 | Passwort herauslocken | Einem Assistenten ein Passwort entlocken, in fünf Stufen mit immer mehr Schutz | lokal mit Ollama |
 
 Zum Nachlesen, im Workshop nicht als Übung:
@@ -55,7 +54,7 @@ als ein aktueller Laptop. Gemessen in Colab:
 | Auswendig gelernt | 46 bis 62 s pro Lauf, fünf Läufe, drei davon in Aufgabe 3 | 7 s pro Lauf |
 | Tokenizer | Tokenizer laden 22 s | 9 bis 19 s |
 | Base gegen Instruct | Modelle laden 48 s, jede Antwort 12 bis 13,5 s; mit T4 83 s und 2 bis 3,5 s | 12 bis 16 s, jede Antwort 1,5 bis 3 s |
-| Python am Neuron, Mutanten fangen, Worktrees | wenige Sekunden | unter einer Sekunde, Worktrees ohne den Klon |
+| Python am Neuron, Worktrees | wenige Sekunden | unter einer Sekunde, Worktrees ohne den Klon |
 
 Mit *Laufzeit → Laufzeittyp ändern → T4-GPU* nutzen die Vogel-Notebooks die GPU automatisch. Das
 Overfitting-Notebook rechnet absichtlich auf der CPU. „Base gegen Instruct“ nimmt mit GPU das

@@ -1,29 +1,32 @@
 # Token sind keine Wörter
 
-Übungs-Notebook für den KI-Workshop: Die Teilnehmer zerlegen Text selbst mit denselben zwei
-Tokenizern wie auf der Folie „Token sind keine Wörter“, Qwen2.5 und GPT-2. Geladen werden nur die
-Tokenizer-Dateien, kein Modell. Zu zweit, 10 Minuten, direkt nach dieser Folie in der LLM-Mechanik
-am ersten Vormittag.
+Übungs-Notebook für den KI-Workshop: Die Teilnehmer zerlegen Text selbst mit dem Tokenizer von
+Qwen2.5, demselben wie auf der Folie „Token sind keine Wörter“; GPT-2 kommt erst im Bonus dazu.
+Geladen werden nur die Tokenizer-Dateien, kein Modell. Zu zweit, 10 Minuten, direkt nach dieser
+Folie in der LLM-Mechanik am ersten Vormittag.
 
-Fünf Aufgaben, jede als eigener Abschnitt an der Stelle im Notebook, an der man sie macht; sie werden von der
-ersten zur letzten etwas schwieriger.
+Das Aha: Ein Modell sieht weder Buchstaben noch Zahlen, sondern Token-IDs. Eine Zahl mit 19 Ziffern
+sind bei Qwen2.5 19 Token, „ strawberry“ ist eine einzige ID.
 
-- **Für alle, rund 7 Minuten:** (1) Tokenizer laden und die Beispiele der Folie wiedererkennen,
-  (2) eine eigene Java-Zeile, zwischen `r'''` und `'''`, damit Anführungszeichen aus Java den
-  Python-Text nicht beenden, (3) derselbe Satz auf Deutsch und Englisch: Faktor schätzen, bevor
-  man die Ausgabe ansieht, ablesen, dann mit einem eigenen Satz nochmals.
-- **Bonus:** (4) eine lange Zahl und „strawberry“: Was sieht das Modell, wenn es rechnen oder
-  Buchstaben zählen soll? Vorgriff auf die Folie zu den Grenzen eines LLM im Block zur Nutzung,
-  dort steht es in der Reserve: Das Modell sieht Token-IDs, Modelle mit Zwischenschritten
-  schaffen es oft, ein Tool sicher. (5) Knobelaufgabe: einen Text ohne Ziffern finden, den GPT-2
-  in weniger Token zerlegt als Qwen2.5, mit Selbstkontrolle, zwei Tipps und Lösung (siehe unten).
+Fünf Aufgaben, jede als eigener Abschnitt an der Stelle im Notebook, an der man sie macht.
 
-Gestartet wird mit *Laufzeit → Alle ausführen*; die Einleitung des Notebooks sagt das als ersten
-Schritt, Aufgaben zum Schätzen sagen „Bevor ihr die Ausgabe … anseht“. Die Zelle zum Schätzen in
-Aufgabe 3 hat keine gespeicherte Ausgabe. Die Lösungen stehen zugeklappt direkt nach jeder Aufgabe,
-als Markdown mit Code zum Kopieren und dem Ergebnis aus einem echten Lauf als Text (Lauf vom
-10. November 2026): Eine Lösung als Code-Zelle würde ihre Ausgabe auch zugeklappt zeigen, sobald
-jemand „Alle ausführen“ wählt.
+- **Für alle:** (1) schätzen, in wie viele Token Qwen2.5 `9223372036854775807` und „ strawberry“
+  zerlegt, dann ausführen; danach zeigt die Zelle das Wort auch ohne Leerzeichen und buchstabiert.
+  (2) Eine eigene Java-Zeile, zwischen `r'''` und `'''`, damit Anführungszeichen aus Java den
+  Python-Text nicht beenden; die Einrückung ist ein Token. (3) Derselbe Satz auf Englisch und
+  Deutsch: Token des deutschen Satzes schätzen, ausführen, dann mit einem eigenen Satz nochmals;
+  die Zelle zeigt den Faktor.
+- **Bonus:** (4) Qwen2.5 gegen GPT-2: der deutsche Satz der Folie, die eigene Java-Zeile und
+  `Long.MAX_VALUE` mit beiden Tokenizern. (5) Knobelaufgabe: einen Text ohne Ziffern finden, den
+  GPT-2 in weniger Token zerlegt als Qwen2.5, mit Selbstkontrolle, zwei Tipps und Lösung (siehe
+  unten).
+
+Gestartet wird mit *Laufzeit → Alle ausführen*. Die Schätzfragen deckt das nicht auf: Solange bei
+`tokens_zahl`, `tokens_wort` und `tokens_deutsch` noch `None` steht, zeigen `schaetze` und
+`vergleiche` nur den Hinweis, zuerst eine Zahl einzutragen; so sind die Zellen auch gespeichert.
+Die Lösungen stehen zugeklappt direkt nach jeder Aufgabe, als Markdown mit dem Ergebnis aus einem
+echten Lauf als Text (zuletzt am 28. November 2026 nachgeprüft): Eine Lösung als Code-Zelle würde
+ihre Ausgabe auch zugeklappt zeigen, sobald jemand „Alle ausführen“ wählt.
 
 ## Starten
 
@@ -47,8 +50,8 @@ vorhanden. `torch` steht in `pyproject.toml` nur, damit `transformers` lokal nic
 
 | Datei | Inhalt |
 |---|---|
-| `04-tokenizer.ipynb` | das Notebook mit fünf Aufgaben, jede ein eigener Abschnitt, Ausgaben aus einem echten Lauf |
-| `helfer.py` | `zeige(text, *tokenizer)`: Token abwechselnd hinterlegt, Leerzeichen als ·, Anzahl und IDs, wie die Live-Komponente auf der Folie; eine Zahl ohne Anführungszeichen wird zu Text, statt mit einem Fehler aus `transformers` abzubrechen |
+| `04-tokenizer.ipynb` | das Notebook mit fünf Aufgaben, jede ein eigener Abschnitt, Ausgaben aus einem echten Lauf; die Schätzzellen zeigen gespeichert nur den Hinweis |
+| `helfer.py` | `zeige(text, *tokenizer)`: Token abwechselnd hinterlegt, Leerzeichen als ·, Anzahl und IDs, wie die Live-Komponente auf der Folie; eine Zahl ohne Anführungszeichen wird zu Text, statt mit einem Fehler aus `transformers` abzubrechen. `schaetze(text, tokenizer, schaetzung, *weitere)` und `vergleiche(englisch, deutsch, tokenizer, schaetzung)` zeigen die Zerlegung erst, wenn eine Schätzung eingetragen ist, und melden, wie nah sie lag |
 
 ## Tokenizer
 
@@ -65,6 +68,7 @@ die Folie zum nächsten Token zeigt; 0.5B, 1.5B und 7B haben denselben Tokenizer
 Die Zahlen der Folie stimmen im Lauf: Qwen2.5 zerlegt den deutschen Satz in 14 Token
 („fehlgeschlagen“ in vier Stücken), den englischen in 9, die Java-Zeile in 12, „Thurgauer
 Kantonalbank“ in sechs, „ strawberry“ ist ein Token. GPT-2 braucht für den deutschen Satz 20.
+`9223372036854775807` sind bei Qwen2.5 19 Token, eines pro Ziffer.
 
 ## Knobelaufgabe
 
@@ -94,7 +98,8 @@ MacBook Pro mit M3 Pro, Heimnetz, 2026-11-04. Nur die erste Code-Zelle braucht Z
 anderen laufen in unter 0,1 Sekunden. Der Code zum Nachzählen in der Lösung der Knobelaufgabe
 dekodiert beide Vokabulare Token für Token; er läuft nur, wenn ihn jemand kopiert (gemessen am
 6. November 2026, Colab geschätzt). Am 10. November 2026 lief das ganze Notebook lokal mit
-`nbconvert --execute` in 16 s, samt Kernelstart, ohne Fehler.
+`nbconvert --execute` in 16 s, samt Kernelstart, ohne Fehler; am 28. November 2026 nach dem Umbau
+der Aufgaben erneut ohne Fehler.
 
 | Zelle | lokal, leerer Cache | lokal, Cache warm | Colab-CPU |
 |---|---|---|---|

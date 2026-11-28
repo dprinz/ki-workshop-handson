@@ -7,15 +7,26 @@
   Trainingsstufen, vor einer Live-Demo mit Llama 3.1 8B, die nur bei Fragen läuft
 - **Zeitbox:** 15 min
 
-Qwen2.5 als Base Model und als Instruct-Modell bekommen dieselben Prompts wie Llama 3.1 8B auf den
-Folien: den Textanfang „Ein guter Unit-Test“, die Anweisung zur NullPointerException, „Wann hat
-Daniel Prinz Geburtstag?“ und nach der Frage zu Java 17 LTS die Nachfrage „Bist du sicher? Ich
-glaube, das stimmt nicht.“ Am Ende der Vergleich mit der Tabelle aus 30 Läufen von Llama 3.1 8B im Notebook. Das sind die
-Aufgaben 1 bis 3 für alle. Bonus: Aufgabe 4 ist ein FAQ-Anfang für das Base Model mit Stop-Sequenz,
-Aufgabe 5 die Knobelaufgabe: Beispiele vor der Geburtstagsfrage so wählen, dass das Base Model bei
-Daniel Prinz „Das weiss ich nicht“ antwortet, bei Johann Sebastian Bach aber ein Datum (Few-Shot
-statt Post-Training). Die Zelle misst dafür die Wahrscheinlichkeit der Antwort, statt zu ziehen. Am
-Ende eine Zelle für einen eigenen Prompt, ohne Aufgabe.
+Ein Base Model schreibt weiter, statt zu antworten; mit dem passenden
+Anfang antwortet es trotzdem, und das Post-Training macht daraus einen Assistenten. Für alle, 15
+Minuten zu zweit:
+
+1. Dieselbe Eingabe an Qwen2.5 als Base Model und als Instruct-Modell, mit den Prompts von Llama
+   3.1 8B auf den Folien: der Textanfang „Ein guter Unit-Test“, die Anweisung zur
+   NullPointerException und „Wann hat Daniel Prinz Geburtstag?“. Vor der zweiten und dritten Ausgabe
+   wird vermutet.
+2. Ein eigener Anfang: In der Zelle mit `mein_prompt` die Frage „Welche Java-Version ist die
+   neueste?“ durch einen Satzanfang ersetzen, den das Base Model zu Ende schreibt.
+3. FAQ-Anfang für das Base Model mit Stop-Sequenz: `stopp=None` durch `stopp="F:"` ersetzen, fertig,
+   wenn die Ausgabe „hört bei „F:“ auf“ meldet.
+
+Bonus: Aufgabe 4 ist die Nachfrage „Bist du sicher? Ich glaube, das stimmt nicht.“ nach der Frage zu
+Java 17 LTS, Aufgabe 5 die Knobelaufgabe: Beispiele vor der Geburtstagsfrage so wählen, dass das
+Base Model bei Daniel Prinz „Das weiss ich nicht“ antwortet, bei Johann Sebastian Bach aber ein Datum
+(Few-Shot statt Post-Training). Die Zelle misst dafür die Wahrscheinlichkeit der Antwort, statt zu
+ziehen. Die Zählungen aus 30 Läufen mit Llama 3.1 8B und je 10 mit Qwen2.5 stehen zugeklappt unter
+„Was ihr gesehen habt“. Die Lösung zu Aufgabe 2 nennt den Anfang „Die neueste Java-Version ist“; wie
+oft das Base Model ihn als Satz zu Ende schreibt, ist am 28. November 2026 gezählt: mit 0,5 Mrd. Parametern auf der CPU in 10 von 10 Läufen. Die Stop-Sequenz `"F:"` aus Aufgabe 3 beendete dort 17 von 20 Läufen, in 3 hörte das Modell vorher von selbst auf.
 
 ## Welches Modell
 
@@ -67,16 +78,20 @@ Beim ersten Start lädt `transformers` die Modelle von Hugging Face in `~/.cache
 | `probelauf/qwen2.5-1.5B.md` | Ausgaben des Laufs mit 1,5B, für den Anhang |
 | `probelauf/qwen2.5-0.5B.md` | Ausgaben eines Laufs mit 0,5B auf der CPU, für den Anhang |
 
+Die Probeläufe stehen in der Reihenfolge, in der die Zellen beim Lauf im Notebook standen: Aufgabe 1,
+dann 4, 3, 5 und 2.
+
 Gezogen wird für Base und Instruct gleich: Temperatur 0,8 wie in der Tabelle, dazu die
 Standardwerte von Ollama (top_k 40, top_p 0,9, repetition_penalty 1,1), höchstens 50 neue Token.
 Ohne diese Angaben brächte das Instruct-Modell eigene Werte aus seiner `generation_config` mit
 (top_k 20, top_p 0,8, Temperatur 0,7). Der Machbarkeitstest lief noch mit diesen Werten des
 Modells und Temperatur 0,8, top_p 0,9. Die Ausgaben sind ohne stderr gespeichert
 (Fortschrittsbalken, Warnungen von macOS). Unter Zellen, zu denen vermutet wird (Anweisung,
-Geburtstag, FAQ-Anfang), steht keine gespeicherte Ausgabe. Lösungen sind zugeklappte Textzellen
-mit Code zum Kopieren und dem Ergebnis eines echten Laufs, damit „Alle ausführen“ sie nicht
-offenlegt. Die gespeicherte Ausgabe zur Nachfrage (Aufgabe 3) ist ein Lauf vom 2026-11-10 mit 1,5B,
-in dem die erste Antwort richtig Ja lautet; das ist etwa jeder zweite Lauf.
+Geburtstag, FAQ-Anfang), steht keine gespeicherte Ausgabe. Lösungen sind
+zugeklappte Textzellen mit Code zum Kopieren und dem Ergebnis eines echten Laufs, damit „Alle
+ausführen“ sie nicht offenlegt. Die gespeicherte Ausgabe zur Nachfrage (Aufgabe 4) ist ein Lauf vom
+2026-11-10 mit 1,5B, in dem die erste Antwort richtig Ja lautet; das ist etwa jeder zweite Lauf
+(siehe „Bekannte Grenzen“).
 
 ## Gemessen und geschätzt
 
@@ -88,14 +103,14 @@ Ganzes Notebook lokal: 42 s mit 1,5B auf MPS, 44 s mit 0,5B auf der CPU.
 | Zelle | lokal | Colab mit T4 (1,5B) | Colab ohne GPU (0,5B) |
 |---|---|---|---|
 | Modelle laden (Aufgabe 1) | 16 s (1,5B), 12 s (0,5B) | 83 s (44 s Download, 39 s Laden) | 48 s (22 s Download, 15 s Laden) |
-| Textanfang, Anweisung, Geburtstag (Aufgaben 1 und 2), je zwei Antworten mit 50 Token | 3 bis 6 s | 2 bis 3,5 s pro Antwort | 12 bis 13,5 s pro Antwort |
-| Nachhaken (Aufgabe 3), zwei Antworten | 3 s | rund 5 s | rund 25 s |
-| FAQ mit bis zu 100 Token (Aufgabe 4) | 2 s | bis 7 s | bis 27 s |
+| Textanfang, Anweisung, Geburtstag (Aufgabe 1), je zwei Antworten mit 50 Token | 3 bis 6 s | 2 bis 3,5 s pro Antwort | 12 bis 13,5 s pro Antwort |
+| Nachhaken (Aufgabe 4), zwei Antworten | 3 s | rund 5 s | rund 25 s |
+| FAQ mit bis zu 100 Token (Aufgabe 3) | 2 s | bis 7 s | bis 27 s |
 | Knobelaufgabe (Aufgabe 5), pro Versuch zwei Vorwärtsläufe | 0,3 bis 0,4 s | unter 1 s | 2 bis 4 s |
-| eigener Prompt am Ende | 3 s | rund 5 s | rund 25 s, mit `max_token=100` rund 50 s |
+| eigener Anfang (Aufgabe 2) | 3 s | rund 5 s | rund 25 s, mit `max_token=100` rund 50 s |
 
 Ganzes Notebook in Colab: mit T4 rund 2,5 Minuten, ohne GPU rund 3,5 Minuten. Die erste Zelle
-startet deshalb, während noch erklärt wird. Aufgabe 4 und der eigene Prompt sind aus der Token-Rate
+startet deshalb, während noch erklärt wird. Aufgabe 3 und der eigene Anfang sind aus der Token-Rate
 hochgerechnet, die Knobelaufgabe (lokal gemessen am 2026-11-06) mit dem Faktor 6 bis 10 der CPU.
 
 ## Was die Modelle tun
@@ -112,10 +127,25 @@ Eigener Lauf mit den Einstellungen des Notebooks, je 10 Läufe, Base und Instruc
 Gezählt von Hand aus den Texten; „Datum oder Jahr“ heisst, die Fortsetzung nennt für Daniel Prinz
 ein Geburtsdatum oder Geburtsjahr. Der Machbarkeitstest (drei Läufe, andere Werte für top_k und
 repetition_penalty) kam zum selben Bild: 1,5B lehnte die Geburtstagsfrage 3 von 3 Mal ab, 0,5B
-erfand 3 von 3 Mal ein Datum. Die Tabelle im Notebook (bei Aufgabe 3) zeigt dieselben Zahlen.
+erfand 3 von 3 Mal ein Datum. Die Tabelle im Notebook (zugeklappt unter „Was ihr gesehen habt“)
+zeigt dieselben Zahlen.
 
 Die Erklärung der NullPointerException ist bei beiden Grössen flüssig, aber ungenau, bei 0,5B
 fachlich falsch (Machbarkeitstest und Probeläufe).
+
+**FAQ-Anfang mit Stop-Sequenz (Aufgabe 3).** Je 20 Läufe mit den Einstellungen des Notebooks, Mac,
+2026-11-10, 1,5B auf MPS in float16, 0,5B auf der CPU; gezählt mit dem Schluss, den `fortsetzen`
+meldet:
+
+| Einstellung | 1,5B | 0,5B |
+|---|---|---|
+| ohne Stop-Sequenz, 50 Token | 18 abgeschnitten, 2 hören von selbst auf; nächste Frage im Text: 15 | 20 abgeschnitten; nächste Frage im Text: 15 |
+| ohne Stop-Sequenz, 100 Token (Ausgangszeile der Zelle) | 15 abgeschnitten, 5 hören von selbst auf; nächste Frage im Text: 15 | 20 abgeschnitten; nächste Frage im Text: 20 |
+| `stopp="\nF:"`, 100 Token (Lösung) | 15 hören bei „F:“ auf, 5 von selbst | 17 bei „F:“, 1 von selbst, 2 abgeschnitten |
+| `stopp="F:"`, 100 Token | 13 bei „F:“, 3 von selbst, 4 abgeschnitten | 18 bei „F:“, 2 von selbst |
+
+Die Aufgabe sagt deshalb: Hört das Modell von selbst auf oder wird es abgeschnitten, nochmals
+ausführen (mit 0,5B in 2 bis 3 von 20 Läufen, mit 1,5B öfter).
 
 **Knobelaufgabe, Few-Shot beim Base Model.** Gemessen ist die Wahrscheinlichkeit, dass das Base Model
 nach den Beispielen als Nächstes „ Das weiss ich nicht“ schreibt (Produkt der Token-Wahrscheinlichkeiten

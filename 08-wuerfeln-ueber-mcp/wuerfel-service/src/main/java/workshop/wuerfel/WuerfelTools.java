@@ -15,8 +15,12 @@ public class WuerfelTools {
     @Inject
     WuerfelService service;
 
-    // Aufgabe 2: Hier kommt die Methode hin, die das Sprachmodell aufrufen kann.
+    // Aufgabe 2: Hier kommt die Methode wuerfeln(String notation) hin, die das Sprachmodell aufrufen kann.
     // Vorbild ist wuerfeln(...) in WuerfelResource: Dort macht @GET daraus einen REST-Endpunkt,
-    // hier macht @Tool daraus ein MCP-Tool. Die Beschreibungen in @Tool und @ToolArg liest das Modell.
+    // hier macht @Tool daraus ein MCP-Tool. Die Beschreibungen in @Tool und @ToolArg liest das Modell,
+    // mehr sieht es von diesem Service nicht. Formuliert sie selbst.
+    //
+    // Welches @Tool? Das aus io.quarkiverse.mcp.server (Import oben), geschrieben @Tool(description = "...").
+    // Das @Tool("...") von der Folie vor der Übung gehört zu LangChain4j und kompiliert hier nicht.
 
 }

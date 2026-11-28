@@ -1,4 +1,4 @@
-"""Hilfsfunktion für das Tokenizer-Notebook: Token abwechselnd hinterlegt anzeigen.
+"""Hilfsfunktionen für das Tokenizer-Notebook: Token abwechselnd hinterlegt anzeigen.
 
 Wie die Live-Komponente auf der Folie: Jede ID wird für sich dekodiert, Leerzeichen
 erscheinen als ·, Zeilenumbrüche als ↵. Ein Zeichen, das über mehrere Token verteilt
@@ -55,3 +55,52 @@ def zeige(text, *tokenizer):
         text = str(text)
     for t in tokenizer:
         display(Zerlegung(text, t))
+
+
+def _als_zahl(schaetzung):
+    """Schätzung als ganze Zahl, None wenn noch keine eingetragen ist."""
+    if schaetzung is None or isinstance(schaetzung, bool):
+        return None
+    try:
+        return int(float(str(schaetzung).strip().replace(",", ".")))
+    except ValueError:
+        return None
+
+
+def _rueckmeldung(schaetzung, anzahl):
+    if schaetzung == anzahl:
+        print(f"✓ Genau geschätzt: {anzahl} Token.")
+    else:
+        print(f"Geschätzt: {schaetzung} Token. Es sind {anzahl}.")
+
+
+def schaetze(text, tokenizer, schaetzung, *weitere):
+    """Zeigt die Zerlegung von text erst, wenn eine Schätzung der Anzahl Token eingetragen ist.
+
+    weitere Texte werden danach zum Vergleich zerlegt.
+    """
+    wert = _als_zahl(schaetzung)
+    if wert is None:
+        print(f"✏️ „{_sichtbar(str(text))}“: zuerst oben statt None eine Zahl eintragen, dann Shift+Enter.")
+        return
+    zerlegung = Zerlegung(str(text), tokenizer)
+    display(zerlegung)
+    _rueckmeldung(wert, len(zerlegung.ids))
+    for w in weitere:
+        display(Zerlegung(str(w), tokenizer))
+
+
+def vergleiche(englisch, deutsch, tokenizer, schaetzung):
+    """Zeigt den englischen Satz sofort, den deutschen erst nach einer Schätzung, dazu den Faktor."""
+    en = Zerlegung(str(englisch), tokenizer)
+    display(en)
+    wert = _als_zahl(schaetzung)
+    if wert is None:
+        print("✏️ Deutscher Satz: zuerst oben statt None eine Zahl eintragen, dann Shift+Enter.")
+        return
+    de = Zerlegung(str(deutsch), tokenizer)
+    display(de)
+    _rueckmeldung(wert, len(de.ids))
+    if en.ids:
+        faktor = len(de.ids) / len(en.ids)
+        print(f"Deutsch braucht hier {faktor:.1f}-mal so viele Token wie Englisch.")

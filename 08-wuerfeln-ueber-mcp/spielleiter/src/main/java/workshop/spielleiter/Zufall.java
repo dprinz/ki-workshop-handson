@@ -3,7 +3,7 @@ package workshop.spielleiter;
 import dev.langchain4j.service.UserMessage;
 import io.quarkiverse.langchain4j.RegisterAiService;
 
-/** Dasselbe Modell ohne Tools: Es soll selbst würfeln. Für die Bonusaufgabe. */
+/** Dasselbe Modell ohne Tools: Es soll selbst würfeln. Für Aufgabe 4. */
 @RegisterAiService
 public interface Zufall {
 
