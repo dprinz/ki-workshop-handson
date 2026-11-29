@@ -157,7 +157,7 @@ def fragen(frage, prompt, suche, punkte=None):
     _zeigen("💬 Antwort:", antwort_holen(prompt, frage, [text for _, text in gefunden]))
 
 
-# Fragen für die Prüfung in Aufgabe 4: zu jeder Übung, die einen Text hat, vier Formulierungen.
+# Fragen für die Prüfung in Aufgabe 5: zu jeder Übung, die einen Text hat, vier Formulierungen.
 NUMMERN_VORLAGEN = ["Was macht man in Übung {n}?", "Worum geht es in Übung {n}?",
                     "Was brauche ich für Übung {n}?", "Läuft Übung {n} in Colab?"]
 _nummern_cache = {}

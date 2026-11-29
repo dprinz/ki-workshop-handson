@@ -8,6 +8,9 @@ aufruft.
 **Zu zweit, 30 Minuten.** Ihr braucht drei Terminals nebeneinander und einen Browser. Was ihr tun
 sollt, steht bei ✏️.
 
+**Startordner:** Jedes der drei Terminals zuerst mit `cd` in den Ordner dieser Übung stellen, also
+dorthin, wo diese README liegt. Alle Befehle unten gehen von dort aus.
+
 **Für alle**
 
 1. Den Würfel-Service starten *(Einstieg)*
@@ -37,15 +40,19 @@ Spielleiter über MCP euer Tool im Würfel-Service auf und gibt das Ergebnis an 
 ## Vor dem Workshop
 
 Installiert: JDK 21 oder neuer, Node.js 22 oder neuer, Ollama mit `qwen3:8b`. Die Befehle sind für
-macOS und Linux; unter Windows heisst es `.\gradlew.bat` statt `./gradlew`.
+macOS und Linux; unter Windows heisst es `.\gradlew.bat` statt `./gradlew`. Jeder Befehl steht auf
+einer eigenen Zeile, damit er auch in Windows PowerShell läuft: Zeile für Zeile ausführen.
 
 Beide Projekte einmal bauen und den Inspector einmal starten, solange das Netz gut ist. Gradle und
 `npx` laden dabei alles herunter, was die Übung braucht; in der Übung starten Service und Inspector
 dann in Sekunden statt Minuten.
 
 ```bash
-cd wuerfel-service && ./gradlew build && cd ..
-cd spielleiter && ./gradlew build && cd ..
+cd wuerfel-service
+./gradlew build
+cd ../spielleiter
+./gradlew build
+cd ..
 npx -y @modelcontextprotocol/inspector@2.11.0 --transport http --server-url http://localhost:8080/mcp
 ```
 
@@ -58,7 +65,8 @@ erscheint, mit `Ctrl+C` wieder beenden; verbinden kann er sich noch nicht, der S
    `Listening on: http://localhost:8080` erscheint.
 
    ```bash
-   cd wuerfel-service && ./gradlew quarkusDev
+   cd wuerfel-service
+   ./gradlew quarkusDev
    ```
 
 2. Im Browser <http://localhost:8080/wuerfel/2d6+3> öffnen: zwei sechsseitige Würfel plus 3.
@@ -84,14 +92,21 @@ und die Parameter.
    `@ToolArg(description = "…")`.
 4. Die beiden Beschreibungen selbst formulieren, für einen Leser, der den Quelltext nicht kennt:
    Wofür ist das Tool da? Was trägt man bei `notation` ein, mit einem Beispiel?
-5. Speichern.
+5. Speichern und im Browser <http://localhost:8080/wuerfel/2d6+3> neu laden. Dabei kompiliert
+   Quarkus neu.
 
 **Achtung, zwei `@Tool`:** Auf der Folie vor der Übung stand `@Tool("…")`. Das ist die Annotation
 von LangChain4j, für Tools im selben Prozess. Hier ist es `@Tool` aus `io.quarkiverse.mcp.server`
 (der Import steht schon da), und der Text steht in `description = "…"`. Mit `@Tool("…")` meldet
-der Compiler `cannot find symbol … method value()`.
+der Compiler `cannot find symbol … method value()`, mit deutschem JDK `Symbol nicht gefunden …
+Methode value()`.
 
-**Fertig, wenn** die Methode da ist. Ob sie funktioniert, zeigt Aufgabe 3.
+**Fertig, wenn** der Browser nach dem Neuladen wieder einen Wurf zeigt. Ob das Tool funktioniert,
+zeigt Aufgabe 3.
+
+**Compile-Fehler?** Dann zeigt der Browser statt des Wurfs die Seite „Error restarting Quarkus“ mit
+`Compilation Failed`, Datei und Zeile; dasselbe steht im ersten Terminal. Korrigieren, speichern,
+neu laden.
 
 <details><summary>Tipp</summary>
 
@@ -171,7 +186,8 @@ Ein Sprachmodell kann auch selbst Zahlen nennen. Wozu also der Service?
    `Listening on: http://localhost:8081`.
 
    ```bash
-   cd spielleiter && ./gradlew quarkusDev
+   cd spielleiter
+   ./gradlew quarkusDev
    ```
 
 2. Im Browser <http://localhost:8081> öffnen. Der Knopf *Modell selbst würfeln lassen* bittet das
@@ -186,6 +202,15 @@ Ein Sprachmodell kann auch selbst Zahlen nennen. Wozu also der Service?
 **Fertig, wenn** ihr einen Unterschied zwischen den Listen des Modells und denen des Service
 gefunden habt.
 
+**Langsamer Laptop?** Kommt nach 90 Sekunden noch keine Antwort, nicht warten: beim Nachbarpaar
+mitschauen. Die Aufgaben 1 bis 3 brauchen kein Sprachmodell, den Spielleiter seht ihr sonst vorne.
+
+<details><summary>Tipp</summary>
+
+Achtet auf doppelte Zahlen innerhalb einer Liste und auf den Anfang der Listen.
+
+</details>
+
 <details><summary>Auflösung</summary>
 
 Vier Listen von `qwen3:8b`:
@@ -198,7 +223,7 @@ Vier Listen von `qwen3:8b`:
 ```
 
 Keine Liste enthält eine Zahl zweimal. Bei zehn echten Würfen mit einem d20 kommt das nur in
-etwa 6 von 100 Fällen vor; meist ist mindestens eine Zahl doppelt, wie in den Listen eures Service.
+6 bis 7 von 100 Fällen vor; meist ist mindestens eine Zahl doppelt, wie in den Listen eures Service.
 Drei von vier Listen beginnen mit 15 und 7, und 3 und 9 stehen in allen vier. Das Modell schreibt
 Zahlen, die nach Zufall aussehen sollen, und das ist etwas anderes als Zufall. Für alles, was
 exakt, zufällig oder aktuell sein muss, bekommt das Modell deshalb ein Tool: Würfel, Rechner,
@@ -345,21 +370,51 @@ Fällen nie gewürfelt.
 
 ## ✏️ Aufgabe 8: Wie viel hängt an der Beschreibung? (Knobelaufgabe)
 
-1. Die Beschreibung in `@Tool` durch ein einziges Wort ersetzen, zum Beispiel `"Tool"`, und die in
-   `@ToolArg` durch `"Text"`. Speichern.
-2. Vermuten: Würfelt der Spielleiter noch, und mit welcher Notation?
-3. *Neues Abenteuer* und drei riskante Aktionen spielen.
+1. In `WuerfelTools.java` bei der Methode `wuerfeln` die beiden Beschreibungen durch je ein Wort
+   ersetzen und speichern. Wer in Aufgabe 6 `probe` geschrieben hat, kommentiert diese Methode für
+   den Versuch aus.
+
+   ```java
+   @Tool(description = "Tool")
+   Wurf wuerfeln(@ToolArg(description = "Text") String notation) {
+   ```
+
+2. Vermuten: Würfelt der Spielleiter noch? Und was trägt er bei `notation` ein?
+3. *Neues Abenteuer* und drei riskante Aktionen spielen. In den grünen Zeilen auf das Argument
+   `notation` und auf das Ergebnis achten.
 4. In `Spielleiter.java` den Systemprompt lesen: Was weiss das Modell über das Tool, auch ohne
    eure Beschreibung?
 
-**Fertig, wenn** ihr eine Erklärung für das habt, was ihr beobachtet. Danach eure Beschreibung
+**Fertig, wenn** ihr eine Erklärung für das habt, was ihr beobachtet. Danach eure Beschreibungen
 wiederherstellen.
 
-<details><summary>Hinweis</summary>
+<details><summary>Auflösung</summary>
 
-Der Ausgang ist offen und hängt vom Modell ab. Der Systemprompt des Spielleiters nennt das Tool
-`wuerfeln` und die Notation `1d20` beim Namen; das Modell hat hier also eine zweite Quelle neben
-eurer Beschreibung. Ein fremder Host wie Claude Code oder LM Studio hat keinen solchen Prompt.
+Gemessen auf einem MacBook Pro mit M3 Pro, drei Abenteuer mit je drei riskanten Aktionen:
+
+| | von 9 Aktionen |
+|---|---|
+| Tool `wuerfeln` aufgerufen | 9 |
+| erster Aufruf mit falscher Notation, also *Tool Error* | 4 |
+| davon nach dem Fehler mit `1d20` nochmals gewürfelt | 2 |
+| davon ohne gültigen Wurf weitererzählt | 2 |
+
+Die vier falschen Argumente:
+
+```text
+🎲 wuerfeln({"notation":"Schlag gegen die Kellertür"}) → … Unbekannte Notation …
+🎲 wuerfeln({"notation":"14"}) → … Unbekannte Notation …
+🎲 wuerfeln({"notation":"Du schleichest dich an der Wache vorbei und würfelst eine 14."}) → … Unbekannte Notation …
+🎲 wuerfeln({"notation":"Du kletterst über die Burgmauer, deine Finger krallen sich an den Stein, während der Wind deine Robe umspielts."}) → … Unbekannte Notation …
+```
+
+Der Spielleiter ruft das Tool weiterhin jedes Mal auf, denn sein Systemprompt nennt `wuerfeln` und
+`1d20` beim Namen. Was bei `notation` hingehört, sagt ihm aber nur noch das Wort „Text“, und in
+vier von neun Fällen schreibt er dort Text hinein, zweimal samt einer selbst erfundenen 14. Die
+Fehlermeldung des Service nennt Beispiele für die Notation; mit ihr gelang zweimal der zweite
+Versuch. Mit eurer Beschreibung aus Aufgabe 2 steht dasselbe schon vor dem ersten Aufruf da.
+
+Ein fremder Host wie Claude Code oder LM Studio hat keinen Systemprompt, der euer Tool erwähnt.
 Dort ist die Beschreibung alles, was das Modell über euer Tool weiss.
 
 </details>
@@ -371,7 +426,8 @@ Dort ist die Beschreibung alles, was das Modell über euer Tool weiss.
 | `Port 8080 seems to be in use` beim Start | Meist läuft noch ein alter Service. Mit `lsof -i :8080` (Windows: `netstat -ano \| findstr :8080`) den Prozess suchen und beenden. |
 | Port 8080 braucht ein anderes Programm | In `wuerfel-service/src/main/resources/application.properties` `quarkus.http.port` ändern, dieselbe Nummer im Befehl für den Inspector und in `quarkus.langchain4j.mcp.wuerfel.url` beim Spielleiter eintragen. |
 | Inspector: Tool fehlt, alte Beschreibung oder *Error POSTing to endpoint* | Neu verbinden: oben *Servers*, Schalter aus und wieder ein. |
-| Compiler: `cannot find symbol … method value()` | `@Tool("…")` durch `@Tool(description = "…")` ersetzen. |
+| Browser zeigt „Error restarting Quarkus“ | Compile-Fehler: Meldung mit Datei und Zeile steht auf der Seite und im ersten Terminal. Korrigieren, speichern, neu laden. |
+| Compiler: `cannot find symbol … method value()` oder `Symbol nicht gefunden … Methode value()` | `@Tool("…")` durch `@Tool(description = "…")` ersetzen. |
 | Spielleiter: keine grüne Zeile | Siehe Aufgabe 5. |
 | Der erste Start lädt minutenlang herunter | Der Vorab-Build fehlt, siehe „Vor dem Workshop“. Solange beim Nachbarpaar mitmachen. |
 

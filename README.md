@@ -18,12 +18,12 @@ stimmen. Tipps und Lösungen liegen zugeklappt direkt nach der Aufgabe.
 | Nr | Tag | Übung | Inhalt | Colab |
 |---|---|---|---|---|
 | 01 | 1 | Vogel oder Park | Ein vortrainiertes Bildmodell lernt, Vögel von Parks zu unterscheiden; eigenes Foto testen | [öffnen](https://colab.research.google.com/github/dprinz/ki-workshop-handson/blob/main/01-vogel-oder-park/01-vogel-oder-park.ipynb) |
-| 02 | 1 | Python am Neuron | Das XOR-Netz selbst bauen: Ein einzelnes Neuron schafft XOR nicht, drei Neuronen schon. Man ändert nur Zahlen, Python-Kenntnisse braucht es nicht | [öffnen](https://colab.research.google.com/github/dprinz/ki-workshop-handson/blob/main/02-python-am-neuron/02-python-am-neuron.ipynb) |
-| 03 | 1 | Auswendig gelernt | Ein Netz lernt 1'000 MNIST-Ziffern auswendig, und was dagegen hilft | [öffnen](https://colab.research.google.com/github/dprinz/ki-workshop-handson/blob/main/03-auswendig-gelernt/03-auswendig-gelernt.ipynb) |
+| 02 | 1 | XOR aus drei Neuronen | Das XOR-Netz selbst bauen: Ein einzelnes Neuron schafft XOR nicht, drei Neuronen schon. Man ändert nur Zahlen, Python-Kenntnisse braucht es nicht | [öffnen](https://colab.research.google.com/github/dprinz/ki-workshop-handson/blob/main/02-python-am-neuron/02-python-am-neuron.ipynb) |
+| 03 | 1 | Auswendig gelernt | Ein Netz lernt 1'000 MNIST-Ziffern auswendig, und was dagegen hilft; Reserve, zum Selbermachen | [öffnen](https://colab.research.google.com/github/dprinz/ki-workshop-handson/blob/main/03-auswendig-gelernt/03-auswendig-gelernt.ipynb) |
 | 04 | 1 | Tokenizer | Wie Qwen2.5 Text in Token zerlegt: eine lange Zahl, „strawberry“, eigener Code; im Bonus der Vergleich mit GPT-2 | [öffnen](https://colab.research.google.com/github/dprinz/ki-workshop-handson/blob/main/04-tokenizer/04-tokenizer.ipynb) |
 | 05 | 1 | Base gegen Instruct | Dasselbe Sprachmodell vor und nach dem Post-Training | [öffnen](https://colab.research.google.com/github/dprinz/ki-workshop-handson/blob/main/05-base-gegen-instruct/05-base-gegen-instruct.ipynb) |
 | 06 | 1 | Prompts verbessern | Den Prompt ändern, bis die Prüfung ✓ zeigt: einem Chatbot einen Flug für einen Franken entlocken, ihn per Systemprompt absichern; im Bonus Commit-Messages nach Beispiel | lokal mit Ollama |
-| 07 | 1 | Fragen an eigene Texte | Ein kleiner Chatbot: Eine Suche findet Texte zum Workshop, ein Sprachmodell antwortet damit; was es sagt, wenn kein Text passt; im Bonus die Suche nach einer Übungsnummer | lokal mit Ollama |
+| 07 | 1 | Fragen an eigene Texte | Ein kleiner Chatbot: Eine Suche findet Texte zum Workshop, ein Sprachmodell antwortet damit; was es sagt, wenn kein Text passt oder die Suche den passenden verfehlt; im Bonus die Suche nach einer Übungsnummer | lokal mit Ollama |
 | 08 | 2 | Würfeln über MCP | Ein MCP-Tool in Java schreiben, im MCP Inspector ausführen, ein Spielleiter würfelt damit | lokal mit Ollama und Java, [Anleitung](08-wuerfeln-ueber-mcp/README.md) |
 | 10 | 2 | Passwort herauslocken | Einem Assistenten ein Passwort entlocken, in fünf Stufen mit immer mehr Schutz | lokal mit Ollama |
 
@@ -35,7 +35,7 @@ Zum Nachlesen, im Workshop nicht als Übung:
 | Cross-Validation | Wie viel eine Accuracy auf 40 Bildern wert ist | [öffnen](https://colab.research.google.com/github/dprinz/ki-workshop-handson/blob/main/01-vogel-oder-park/kreuzvalidierung.ipynb) |
 | Worktrees | Zwei Arbeitskopien eines Repos nebeneinander | [öffnen](https://colab.research.google.com/github/dprinz/ki-workshop-handson/blob/main/nachlesen-worktrees/worktrees.ipynb) |
 
-In Colab zuerst *Laufzeit → Alle ausführen*, dann von oben lesen. Nur „Python am Neuron“ geht ihr
+In Colab zuerst *Laufzeit → Alle ausführen*, dann von oben lesen. Nur „XOR aus drei Neuronen“ geht ihr
 Zelle für Zelle mit *Shift + Enter* durch, das sagt das Notebook. Die erste Code-Zelle klont dieses Repo nach `/content`,
 weil Colab nur das Notebook öffnet, nicht die Hilfsdateien und Bilder daneben. Lokal tut sie
 nichts. Ein Google-Konto braucht es für Colab, einen API-Key nicht.
@@ -51,10 +51,10 @@ als ein aktueller Laptop. Gemessen in Colab:
 | Vogel oder Park | Training 42 bis 67 s (drei Läufe) | unter 2 s |
 | Was hat es gelernt? | Test mit Zoom und Unschärfe 30 s | wenige Sekunden |
 | Cross-Validation | Features berechnen 21 s | wenige Sekunden |
-| Auswendig gelernt | 46 bis 62 s pro Lauf, fünf Läufe, drei davon in Aufgabe 3 | 7 s pro Lauf |
+| Auswendig gelernt | fünf Läufe mit je 100 Epochen, in Colab nicht gemessen | rund 10 s pro Lauf |
 | Tokenizer | Tokenizer laden 22 s | 9 bis 19 s |
 | Base gegen Instruct | Modelle laden 48 s, jede Antwort 12 bis 13,5 s; mit T4 83 s und 2 bis 3,5 s | 12 bis 16 s, jede Antwort 1,5 bis 3 s |
-| Python am Neuron, Worktrees | wenige Sekunden | unter einer Sekunde, Worktrees ohne den Klon |
+| XOR aus drei Neuronen, Worktrees | wenige Sekunden | unter einer Sekunde, Worktrees ohne den Klon |
 
 Mit *Laufzeit → Laufzeittyp ändern → T4-GPU* nutzen die Vogel-Notebooks die GPU automatisch. Das
 Overfitting-Notebook rechnet absichtlich auf der CPU. „Base gegen Instruct“ nimmt mit GPU das

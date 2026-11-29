@@ -1,32 +1,33 @@
-# Token sind keine Wörter
+# Übung 4 · Tokenizer
 
 Übungs-Notebook für den KI-Workshop: Die Teilnehmer zerlegen Text selbst mit dem Tokenizer von
 Qwen2.5, demselben wie auf der Folie „Token sind keine Wörter“; GPT-2 kommt erst im Bonus dazu.
 Geladen werden nur die Tokenizer-Dateien, kein Modell. Zu zweit, 10 Minuten, direkt nach dieser
 Folie in der LLM-Mechanik am ersten Vormittag.
 
-Das Aha: Ein Modell sieht weder Buchstaben noch Zahlen, sondern Token-IDs. Eine Zahl mit 19 Ziffern
-sind bei Qwen2.5 19 Token, „ strawberry“ ist eine einzige ID.
+Das Aha: Ein Modell sieht weder Buchstaben noch Zahlen, sondern Token-IDs. Die Zahlen dazu stehen
+unten im Abschnitt „Tokenizer“.
 
 Fünf Aufgaben, jede als eigener Abschnitt an der Stelle im Notebook, an der man sie macht.
 
 - **Für alle:** (1) schätzen, in wie viele Token Qwen2.5 `9223372036854775807` und „ strawberry“
   zerlegt, dann ausführen; danach zeigt die Zelle das Wort auch ohne Leerzeichen und buchstabiert.
-  (2) Eine eigene Java-Zeile, zwischen `r'''` und `'''`, damit Anführungszeichen aus Java den
-  Python-Text nicht beenden; die Einrückung ist ein Token. (3) Derselbe Satz auf Englisch und
-  Deutsch: Token des deutschen Satzes schätzen, ausführen, dann mit einem eigenen Satz nochmals;
-  die Zelle zeigt den Faktor.
-- **Bonus:** (4) Qwen2.5 gegen GPT-2: der deutsche Satz der Folie, die eigene Java-Zeile und
-  `Long.MAX_VALUE` mit beiden Tokenizern. (5) Knobelaufgabe: einen Text ohne Ziffern finden, den
+  (2) Eine eigene Java-Zeile eintippen, zwischen `r'''` und `'''`, damit Anführungszeichen aus Java
+  den Python-Text nicht beenden. (3) Derselbe Satz auf Englisch und Deutsch: Token des deutschen
+  Satzes schätzen, ausführen, dann mit einem Satz aus dem Arbeitsalltag nochmals; die Zelle zeigt
+  den Faktor.
+- **Bonus:** (4) Qwen2.5 gegen GPT-2: der deutsche Satz der Folie und die eigene Java-Zeile mit
+  beiden Tokenizern, die Zahl aus Aufgabe 1 nur mit GPT-2, damit die Zelle die Schätzfrage nicht
+  auflöst. (5) Knobelaufgabe: einen Text ohne Ziffern finden, den
   GPT-2 in weniger Token zerlegt als Qwen2.5, mit Selbstkontrolle, zwei Tipps und Lösung (siehe
   unten).
 
 Gestartet wird mit *Laufzeit → Alle ausführen*. Die Schätzfragen deckt das nicht auf: Solange bei
 `tokens_zahl`, `tokens_wort` und `tokens_deutsch` noch `None` steht, zeigen `schaetze` und
 `vergleiche` nur den Hinweis, zuerst eine Zahl einzutragen; so sind die Zellen auch gespeichert.
-Die Lösungen stehen zugeklappt direkt nach jeder Aufgabe, als Markdown mit dem Ergebnis aus einem
-echten Lauf als Text (zuletzt am 28. November 2026 nachgeprüft): Eine Lösung als Code-Zelle würde
-ihre Ausgabe auch zugeklappt zeigen, sobald jemand „Alle ausführen“ wählt.
+Die Lösungen und die Zusammenfassung am Schluss stehen zugeklappt, als Markdown mit dem Ergebnis
+aus einem echten Lauf als Text: Eine Lösung als Code-Zelle würde ihre Ausgabe auch zugeklappt
+zeigen, sobald jemand „Alle ausführen“ wählt.
 
 ## Starten
 
@@ -68,7 +69,9 @@ die Folie zum nächsten Token zeigt; 0.5B, 1.5B und 7B haben denselben Tokenizer
 Die Zahlen der Folie stimmen im Lauf: Qwen2.5 zerlegt den deutschen Satz in 14 Token
 („fehlgeschlagen“ in vier Stücken), den englischen in 9, die Java-Zeile in 12, „Thurgauer
 Kantonalbank“ in sechs, „ strawberry“ ist ein Token. GPT-2 braucht für den deutschen Satz 20.
-`9223372036854775807` sind bei Qwen2.5 19 Token, eines pro Ziffer.
+`9223372036854775807` sind bei Qwen2.5 19 Token, eines pro Ziffer, bei GPT-2 9. Kurze Sätze aus
+häufigen Wörtern sind in beiden Sprachen gleich lang: „Das ist ein Test.“ und „This is a test.“
+brauchen bei Qwen2.5 je 5 Token.
 
 ## Knobelaufgabe
 
@@ -117,7 +120,7 @@ Colab: frische Laufzeit, „Alle ausführen“, 2026-11-04. Ohne Netz, mit Cache
   ganzer Raum gleichzeitig aus demselben Netz daran stösst, ist nicht geprüft.
 - `zeige` dekodiert jede ID für sich, wie die Komponente auf der Folie. Ein Zeichen, das über
   zwei Token verteilt ist (selten, etwa bei Emojis), erscheint dann in beiden Stücken als �.
-- Quellen in den Lösungen: Petrov et al. 2023 („Language Model Tokenizers Introduce Unfairness
+- Quellen zu den Lösungen (im Notebook nicht genannt): Petrov et al. 2023 („Language Model Tokenizers Introduce Unfairness
   Between Languages“) für den Unterschied Deutsch und Englisch, wie in den Notizen der Folie; Radford et al.
   2019 (GPT-2, WebText ohne nicht englische Seiten); Chowdhery et al. 2022 (PaLM) und Touvron et
   al. 2023 (Llama) für Zahlen in einzelnen Ziffern. Dass Qwen2.5 Ziffern einzeln trennt, steht in

@@ -1,4 +1,4 @@
-"""Hilfsfunktionen für das Notebook: Ziffern, Kurven und Tabellen zeigen.
+"""Hilfsfunktionen für das Notebook: Tipps prüfen, Ziffern, Kurven und Tabellen zeigen.
 
 Das Notebook soll das Training zeigen, nicht Matplotlib.
 """
@@ -13,6 +13,18 @@ GRUEN = "#006D41"
 PETROL = "#006374"
 GRAU = "#666666"
 ROT = "#B3261E"
+
+
+def tipp_gueltig(*tipps, von=0, bis=100):
+    """True, wenn jeder Tipp eine Zahl von `von` bis `bis` ist. Sonst steht da, was einzutragen ist."""
+    if any(tipp is None for tipp in tipps):
+        print("Noch kein Tipp eingetragen. Oben None durch eure Vermutung ersetzen und die Zelle mit Shift+Enter ausführen.")
+        return False
+    for tipp in tipps:
+        if isinstance(tipp, bool) or not isinstance(tipp, (int, float)) or not von <= tipp <= bis:
+            print(f"{tipp!r} geht nicht: eine Zahl von {von} bis {bis}, ohne Anführungszeichen und ohne Prozentzeichen.")
+            return False
+    return True
 
 
 def zeige_ziffern(bilder, label, anzahl=12, richtig=None):
@@ -63,7 +75,7 @@ def zeige_lauf(lauf, titel):
 def vergleiche_laeufe(laeufe):
     """Loss und Accuracy auf der Validierung, über der Zahl der gesehenen Trainingsbilder.
 
-    So sind Läufe mit 1'000 Bildern und 150 Epochen und mit 10'000 Bildern und 15 Epochen vergleichbar.
+    So sind Läufe mit 1'000 Bildern und 100 Epochen und mit 10'000 Bildern und 10 Epochen vergleichbar.
     """
     _, (links, rechts) = plt.subplots(1, 2, figsize=(11, 3.6))
     farben = [GRAU, PETROL, "#8A6D3B", GRUEN]

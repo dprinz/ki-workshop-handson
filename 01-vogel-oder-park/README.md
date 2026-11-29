@@ -8,12 +8,14 @@ Notebook als Liste und jede als eigener Abschnitt an der Stelle, an der man sie 
 wird mit *Laufzeit → Alle ausführen*, das sagt die erste Zelle; im gelieferten Zustand wirft keine
 Zelle einen Fehler. Für alle: (1) Dauer des Trainings und Trefferquote auf den 40
 Validierungsbildern ablesen, (2) Parkfotos verwischen, erst vermuten, dann Radius 2, 4, 6 und 8
-eintragen, (3) bei den schwierigen Fällen die unsicheren Bilder benennen, (4) das mitgelieferte
-Foto der Kohlmeise testen (die Zelle steht auf `FOTO = None` und sagt, was man eintragen soll).
+eintragen, (3) bei den schwierigen Fällen die falschen Antworten finden und Widder und Ziegen
+vergleichen, (4) das mitgelieferte Foto der Kohlmeise testen (die Zelle steht auf `FOTO = None` und
+sagt, was man eintragen soll), dann vermuten, was das Modell zum Hintergrund desselben Fotos ohne
+Vogel sagt, und es prüfen.
 Bonus: (5) ein eigenes Foto testen, hochgeladen oder per URL, und (6) als Knobelaufgabe
 herausfinden, warum verwischte Parks als Vogel gelten. Die Übung soll zeigen: Das Training dauert
 eine Minute und trifft fast alle Validierungsbilder, und trotzdem hält das Modell verwischte Parks
-für Vögel. Die Lösung der Knobelaufgabe ist ein zugeklappter Text mit Code zum Kopieren und dem
+und einen Hintergrund ohne Vogel für Vögel; es muss immer eine der zwei Antworten geben. Die Lösung der Knobelaufgabe ist ein zugeklappter Text mit Code zum Kopieren und dem
 Ergebnis, keine Code-Zelle, damit „Alle ausführen“ sie nicht vorwegnimmt. Die Idee
 stammt aus dem fast.ai-Tutorial [„Is it a bird?“](https://www.kaggle.com/code/jhoward/is-it-a-bird-creating-a-model-from-your-own-data)
 von Jeremy Howard (Lektion 1 von [Practical Deep Learning](https://course.fast.ai/Lessons/lesson1.html)).
@@ -57,6 +59,7 @@ Das Notebook rechnet auf der GPU, wenn eine da ist (CUDA, auf dem Mac MPS), sons
 | `helfer.py` | Bilder laden und anzeigen, ein eigenes Foto holen, damit das Notebook den Ablauf zeigt und nicht HTTP-Aufrufe |
 | `daten/` | 100 Vögel, 100 Parks, verkleinert auf 400 Pixel |
 | `beispiel/kohlmeise.jpg` | Foto für Aufgabe 4 (Kohlmeise, CC0) |
+| `beispiel/kohlmeise-hintergrund.jpg` | rechter Rand desselben Fotos ohne Vogel (Pixel 520 bis 960 von 960), für Aufgabe 4 |
 | `probe/` | acht schwierige Fälle, die weder im Training noch in der Validierung vorkommen |
 | `eigene/` | eigene Fotos für Aufgabe 5, per URL geladen, in Colab hochgeladen oder lokal hineingelegt; nicht im Repo |
 | `daten/quellen.csv` | Urheber, Lizenz und Quelle jedes Bildes, auch der schwierigen Fälle |
@@ -87,7 +90,9 @@ also nichts für den Live-Teil.
 Das Foto für Aufgabe 4 (`FOTO = "beispiel/kohlmeise.jpg"`) ist „Kohlmeise (April 2025)“ von Romzig auf
 Wikimedia Commons, gemeinfrei (CC0):
 <https://commons.wikimedia.org/wiki/File:Kohlmeise_(April_2025).jpg>. Die Vorschau mit 960 Pixeln
-Breite liegt als `beispiel/kohlmeise.jpg` im Ordner; das Modell sagt Vogel mit 99 %. Zuerst lud
+Breite liegt als `beispiel/kohlmeise.jpg` im Ordner; das Modell sagt Vogel mit 99 %. Der rechte
+Rand davon, 440 Pixel breit und ohne Vogel, liegt als `beispiel/kohlmeise-hintergrund.jpg` daneben;
+das Modell sagt Vogel mit 71 % (gemessen auf Mac M3 Pro, auf MPS und auf der CPU gleich). Zuerst lud
 das Notebook sie direkt von Wikimedia, doch im Test in Colab am 4. November 2026 antwortete der
 Server mit 429 (zu viele Anfragen). Eigene Fotos per URL können genauso scheitern; dann hochladen.
 

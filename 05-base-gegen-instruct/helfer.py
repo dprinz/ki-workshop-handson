@@ -61,7 +61,9 @@ class Modell:
         neu = ausgabe[0, eingabe["input_ids"].shape[1]:]
         fertig = int(neu[-1]) in (self.tokenizer.eos_token_id, self.tokenizer.convert_tokens_to_ids("<|im_end|>"))
         antwort = self.tokenizer.decode(neu, skip_special_tokens=True)
-        if stopp and antwort.endswith(stopp):
+        # Die Stop-Sequenz kann mitten in einem Token liegen ("F" in "Fehler"): Dann endet der
+        # Text nicht auf ihr, die Erzeugung hat aber vor max_token und ohne Ende-Token aufgehört.
+        if stopp and (antwort.endswith(stopp) or (not fertig and len(neu) < max_token)):
             ende = f"hört bei „{stopp.strip()}“ auf"
         elif fertig:
             ende = "hört von selbst auf"
