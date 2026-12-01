@@ -18,5 +18,15 @@ dependencies = [
     "transformers>=4.56",
 ]
 
-[tool.uv]
-package = false
+# Das Projekt wird nur installiert, damit JupyterLab die Einstellungen für alle Labs findet:
+# README.md öffnet als Vorschau statt als Quelltext, keine Nachfrage nach den Jupyter-News.
+# Nach einer Änderung an der Datei: uv sync --reinstall-package ki-workshop-handson
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+bypass-selection = true
+
+[tool.hatch.build.targets.wheel.shared-data]
+"einstellungen-jupyterlab/default_setting_overrides.json" = "etc/jupyter/labconfig/default_setting_overrides.json"
