@@ -67,17 +67,19 @@ löschen*.
 
 ## Lokal starten
 
-Mit [uv](https://docs.astral.sh/uv/), Python 3.12:
+Mit [uv](https://docs.astral.sh/uv/), Python 3.12. Alle Übungen teilen sich eine Umgebung
+(`pyproject.toml` im Hauptordner). Einmal im Hauptordner:
 
 ```bash
-cd 01-vogel-oder-park && uv sync && uv run jupyter lab 01-vogel-oder-park.ipynb
+uv sync && uv run jupyter lab
 ```
+
+`uv sync` lädt beim ersten Mal rund 1 GB, das meiste davon PyTorch. JupyterLab zeigt dann alle
+Ordner, links die Übung öffnen. Ein einzelnes Notebook direkt:
 
 ```bash
-cd 03-auswendig-gelernt && uv sync && uv run jupyter lab 03-auswendig-gelernt.ipynb
+uv run jupyter lab 01-vogel-oder-park/01-vogel-oder-park.ipynb
 ```
-
-Die übrigen Ordner genauso: `cd <ordner> && uv sync && uv run jupyter lab`.
 
 ## Lokal mit Ollama
 
@@ -97,7 +99,7 @@ Colab. Vorher installieren:
 Dann zum Beispiel:
 
 ```bash
-cd 06-prompts-verbessern && uv run jupyter lab 06-prompts-verbessern.ipynb
+uv run jupyter lab 06-prompts-verbessern/06-prompts-verbessern.ipynb
 ```
 
 In JupyterLab zuerst *Run → Run All Cells*. Die erste Zelle prüft, ob Ollama läuft und die Modelle

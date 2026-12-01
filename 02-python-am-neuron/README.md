@@ -45,7 +45,6 @@ es keine.
 | Datei | Inhalt |
 |---|---|
 | `02-python-am-neuron.ipynb` | das Notebook |
-| `pyproject.toml`, `uv.lock` | Python 3.12, JupyterLab, NumPy, Matplotlib |
 
 Alle Prüfungen stehen in einer zugeklappten Zelle direkt unter Aufgabe 1; sie meldet „✓ Prüfungen
 geladen“. Falsche Eingaben melden die Prüfungen als Satz statt als Traceback, etwa ein Komma

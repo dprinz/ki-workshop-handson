@@ -166,9 +166,6 @@ Vorher Ollama starten und die Modelle holen:
 ollama pull qwen3-embedding:0.6b && ollama pull qwen3:8b
 ```
 
-Die Versionen im `uv.lock` (jupyterlab 4.6.5, numpy 2.5.4) sind dieselben wie in den anderen
-Notebook-Ordnern, damit uv sie aus dem Cache nimmt.
-
 ## Quellen
 
 - Ollama: „Embedding models“, Blog, 8. April 2024, https://ollama.com/blog/embedding-models (Vorbild

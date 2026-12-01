@@ -44,7 +44,7 @@ Workshop-Labs. Beim ersten Lauf lädt das Notebook die Tokenizer von Hugging Fac
 sie im Cache. Ein Konto oder `HF_TOKEN` braucht es nicht.
 
 In Colab läuft es ohne Installation: `transformers`, `tokenizers` und `torch` sind dort
-vorhanden. `torch` steht in `pyproject.toml` nur, damit `transformers` lokal nicht warnt, und
+vorhanden. Lokal braucht die Übung `torch` nur, damit `transformers` nicht warnt, und
 `ipywidgets` für den Fortschrittsbalken beim Download, wie in Colab.
 
 ## Was im Ordner liegt
