@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spielleiter</title>
+  <style>
+    :root { --hg: #faf7f0; --text: #222; --rand: #d8d0bd; --akzent: #8a3b12; --wurf: #eef4ea; --spieler: #e9eef7; }
+    body { font: 17px/1.5 system-ui, sans-serif; background: var(--hg); color: var(--text); margin: 0; }
+    main { max-width: 760px; margin: 0 auto; padding: 16px; }
+    h1 { font-size: 1.4rem; margin: 8px 0 4px; }
+    p.hinweis { margin: 0 0 12px; color: #555; font-size: 0.95rem; }
+    #verlauf { display: flex; flex-direction: column; gap: 10px; margin: 12px 0; }
+    .eintrag { padding: 10px 14px; border-radius: 8px; border: 1px solid var(--rand); background: #fff; white-space: pre-wrap; }
+    .spieler { background: var(--spieler); align-self: flex-end; max-width: 85%; }
+    .wurf { background: var(--wurf); font-family: ui-monospace, monospace; font-size: 0.9rem; }
+    .fehler { background: #fbe9e7; }
+    form { display: flex; gap: 8px; }
+    input { flex: 1; font: inherit; padding: 8px 10px; border: 1px solid var(--rand); border-radius: 6px; }
+    button { font: inherit; padding: 8px 14px; border: 0; border-radius: 6px; background: var(--akzent); color: #fff; cursor: pointer; }
+    button.zweit { background: #fff; color: var(--akzent); border: 1px solid var(--akzent); }
+    button:disabled { opacity: 0.5; cursor: wait; }
+    .leiste { display: flex; gap: 8px; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>🎲 Spielleiter</h1>
+  <p class="hinweis">Das Sprachmodell erzählt, euer Abenteuer-Service würfelt. Jeder Tool-Aufruf steht als grüne Zeile im Verlauf.
+    Eine Antwort dauert 20 bis 40 Sekunden.</p>
+  <div class="leiste">
+    <button id="start">Neues Abenteuer</button>
+    <button id="ohne" class="zweit">Modell selbst würfeln lassen</button>
+  </div>
+  <div id="verlauf"></div>
+  <form id="formular">
+    <input id="aktion" placeholder="Was tust du? Zum Beispiel: Ich trete die Kellertür ein." autocomplete="off" disabled>
+    <button id="los" disabled>Los</button>
+  </form>
+</main>
+<script>
+  let spiel = null;
+  const verlauf = document.getElementById('verlauf');
+  const knoepfe = [...document.querySelectorAll('button')];
+  const eingabe = document.getElementById('aktion');
+
+  function eintrag(text, klasse) {
+    const div = document.createElement('div');
+    div.className = 'eintrag ' + (klasse || '');
+    div.textContent = text;
+    verlauf.appendChild(div);
+    div.scrollIntoView({ behavior: 'smooth', block: 'end' });
+    return div;
+  }
+
+  async function anfrage(url, body) {
+    knoepfe.forEach(k => k.disabled = true);
+    eingabe.disabled = true;
+    const warten = eintrag('Der Spielleiter denkt nach …');
+    try {
+      const antwort = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: body || '' });
+      if (!antwort.ok) throw new Error(`${antwort.status} ${await antwort.text()}`);
+      return antwort;
+    } catch (e) {
+      eintrag('Fehler: ' + e.message + '\nLäuft der Abenteuer-Service auf Port 8080 und Ollama mit qwen3:8b?', 'fehler');
+      return null;
+    } finally {
+      warten.remove();
+      knoepfe.forEach(k => k.disabled = false);
+      eingabe.disabled = spiel === null;
+      document.getElementById('los').disabled = spiel === null;
+      if (spiel) eingabe.focus();
+    }
+  }
+
+  // Das Modell schreibt gern **fett** und *kursiv*; nur das wird dargestellt, alles andere bleibt Text.
+  function markdown(text) {
+    const sicher = text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    return sicher.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*(.+?)\*/g, '<i>$1</i>');
+  }
+
+  function zeigen(daten) {
+    for (const a of daten.aufrufe) {
+      eintrag(`🎲 ${a.tool}(${a.argumente}) → ${a.ergebnis}`, 'wurf');
+    }
+    eintrag('').innerHTML = markdown(daten.erzaehlung);
+  }
+
+  document.getElementById('start').onclick = async () => {
+    verlauf.innerHTML = '';
+    spiel = null;
+    const antwort = await anfrage('/spiel/start');
+    if (!antwort) return;
+    const daten = await antwort.json();
+    spiel = daten.spiel;
+    eingabe.disabled = false;
+    document.getElementById('los').disabled = false;
+    zeigen(daten);
+    eingabe.focus();
+  };
+
+  document.getElementById('formular').onsubmit = async (e) => {
+    e.preventDefault();
+    const text = eingabe.value.trim();
+    if (!text || !spiel) return;
+    eingabe.value = '';
+    eintrag(text, 'spieler');
+    const antwort = await anfrage(`/spiel/${spiel}/aktion`, text);
+    if (antwort) zeigen(await antwort.json());
+  };
+
+  document.getElementById('ohne').onclick = async () => {
+    const antwort = await anfrage('/spiel/ohne-wuerfel');
+    if (antwort) eintrag('Ohne Tool, zehnmal 1d20 laut Modell: ' + await antwort.text(), 'wurf');
+  };
+</script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+[project]
+name = "ki-workshop-handson"
+version = "0.1.0"
+description = "Notebooks zum Workshop „Vom Neuron zum Agenten“, eine Umgebung für alle Übungen"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "ipywidgets>=8.1",  # Fortschrittsbalken beim Download in „Tokenizer“, wie in Colab
+    "jupyterlab>=4.4",
+    "matplotlib>=3.10",
+    "numpy>=2.0",
+    "ollama>=0.6",
+    "pillow>=11.0",
+    "pydantic>=2.10",
+    "requests>=2.32",
+    "scikit-learn>=1.6",
+    # PyTorch gibt es nur für Apple Silicon, Windows x64 und Linux. Auf Intel-Macs fehlt es,
+    # damit uv sync dort trotzdem durchläuft; die Übungen mit PyTorch laufen dann in Colab.
+    "torch>=2.7; (sys_platform == 'darwin' and platform_machine == 'arm64') or (sys_platform == 'win32' and platform_machine == 'AMD64') or sys_platform == 'linux'",
+    "torchvision>=0.22; (sys_platform == 'darwin' and platform_machine == 'arm64') or (sys_platform == 'win32' and platform_machine == 'AMD64') or sys_platform == 'linux'",
+    "transformers>=4.56",
+]
+
+# Auf Linux PyTorch ohne CUDA: Die Übungen brauchen keine GPU, und PyPI liefert dort
+# sonst rund 2,4 GB CUDA-Pakete mit. macOS und Windows bekommen von PyPI ohnehin nur CPU/MPS.
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
+torchvision = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+# Das Projekt wird nur installiert, damit JupyterLab die Einstellungen für alle Labs findet:
+# README.md öffnet als Vorschau statt als Quelltext, keine Nachfrage nach den Jupyter-News.
+# Nach einer Änderung an der Datei: uv sync --reinstall-package ki-workshop-handson
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+bypass-selection = true
+
+[tool.hatch.build.targets.wheel.shared-data]
+"einstellungen-jupyterlab/default_setting_overrides.json" = "etc/jupyter/labconfig/default_setting_overrides.json"

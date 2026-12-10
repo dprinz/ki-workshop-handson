@@ -1,0 +1,4 @@
+# Wie bei einem neuen Gradle-Projekt: Windows-Skripte mit CRLF, das Unix-Skript mit LF, der Wrapper binär
+/gradlew text eol=lf
+*.bat text eol=crlf
+*.jar binary
